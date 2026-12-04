@@ -1,0 +1,4 @@
+.DS_Store
+**/.hallmark/shots/
+__pycache__/
+node_modules/

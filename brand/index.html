@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chello's Hondenparadijs: Brand</title>
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--chello-font-body); color: var(--chello-aubergine); background: #fff; line-height: 1.55; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  header.top { background: var(--chello-aubergine); color: #fff; padding: 72px 0 64px; }
+  header.top .kicker { font-family: var(--chello-font-display); color: var(--chello-honey); font-size: 18px; letter-spacing: .02em; margin: 0 0 8px; }
+  header.top h1 { font-family: var(--chello-font-display); font-weight: 400; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; margin: 0 0 16px; }
+  header.top p { max-width: 60ch; margin: 0; color: #d9d3e3; }
+  section { padding: 64px 0; border-bottom: 1px solid #eee; }
+  h2 { font-family: var(--chello-font-display); font-weight: 400; font-size: 36px; margin: 0 0 6px; }
+  .lead { margin: 0 0 32px; color: #5b5266; max-width: 70ch; }
+  h3 { font-family: var(--chello-font-display); font-weight: 400; font-size: 20px; margin: 0 0 8px; }
+  .grid { display: grid; gap: 20px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .note { font-size: 14px; color: #5b5266; }
+  .warn { background: #FFF6E5; border-left: 4px solid var(--chello-orange); padding: 12px 16px; font-size: 14px; margin-top: 20px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+
+  /* Logo */
+  .logo-tile { border-radius: 4px; display: grid; place-items: center; aspect-ratio: 4/3; }
+  .logo-tile img { width: 140px; height: auto; image-rendering: auto; }
+  .logo-cap { font-size: 13px; color: #5b5266; margin-top: 8px; }
+
+  /* Colors */
+  .swatch { border: 1px solid #eee; border-radius: 4px; overflow: hidden; }
+  .chip { height: 120px; display: flex; align-items: flex-end; padding: 12px; font-family: var(--chello-font-display); font-size: 22px; }
+  .meta { padding: 12px; font-size: 13px; }
+  .meta b { display: block; font-size: 15px; }
+  .meta code { color: #5b5266; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  td, th { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; }
+  .pass { color: #1c7c3a; font-weight: 600; } .fail { color: #b3261e; font-weight: 600; }
+
+  /* Type */
+  .specimen-display { font-family: var(--chello-font-display); font-size: clamp(48px, 7vw, 96px); line-height: 1; margin: 0; }
+  .specimen-body { font-family: var(--chello-font-body); font-size: clamp(40px, 6vw, 80px); line-height: 1; margin: 0; font-weight: 400; }
+  .glyphs { font-size: 20px; letter-spacing: .04em; color: #5b5266; margin: 12px 0 0; word-break: break-all; }
+  .scale div { display: flex; align-items: baseline; gap: 24px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+  .scale span.l { width: 120px; flex: none; font-size: 13px; color: #5b5266; font-family: var(--chello-font-body); }
+
+  /* Imagery */
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+  .photos figure { margin: 0; }
+  .photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; background: var(--chello-lilac); }
+  .photos img.cut { object-fit: contain; }
+  .photos figcaption { font-size: 12px; color: #5b5266; margin-top: 4px; word-break: break-all; }
+
+  .wave { display: block; width: 100%; height: 80px; }
+  ul.tight { margin: 0; padding-left: 18px; } ul.tight li { margin: 4px 0; }
+  footer { padding: 40px 0 80px; font-size: 13px; color: #5b5266; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Brand reference · scraped 4 dec 2026</p>
+    <h1>Chello's Hondenparadijs</h1>
+    <p>Familiaal hondenhotel en privé speelweide in Lochristi. This page documents the brand as it lives on the current site (logo, colours, type, imagery, tone) as the base for the new site. No UI components: those get designed fresh.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Logo</h2>
+    <p class="lead">A honey-coloured Newfoundlander-type dog over an olive paw print, framed by a hand-drawn heart, with the wordmark "CHELLO'S" and "HONDENPARADIJS" curved along the top. It carries the brand story: named after Nathalie's late dog Chello.</p>
+    <div class="grid g4">
+      <div><div class="logo-tile" style="background:#fff;border:1px solid #eee"><img src="../assets/logo/chellos-logo.png" alt="Chello's logo on white"></div><div class="logo-cap">On white: the yellow wordmark almost disappears</div></div>
+      <div><div class="logo-tile" style="background:var(--chello-aubergine)"><img src="../assets/logo/chellos-logo.png" alt="Chello's logo on aubergine"></div><div class="logo-cap">On aubergine: works best</div></div>
+      <div><div class="logo-tile" style="background:var(--chello-lilac)"><img src="../assets/logo/chellos-logo.png" alt="Chello's logo on lilac"></div><div class="logo-cap">On lilac</div></div>
+      <div><div class="logo-tile" style="background:url('../assets/images/hero/hero-golden-puppy-desktop.jpg') center/cover"><img src="../assets/logo/chellos-logo.png" alt="Chello's logo on photo"></div><div class="logo-cap">On photography, as in the current header</div></div>
+    </div>
+    <div class="warn"><b>Only a 140×140 px PNG exists online.</b> For the new site, ask the client or designer for the original vector (SVG/AI/PDF) or a high-res PNG. Otherwise the logo needs to be redrawn as an SVG. Logo colours: dog and wordmark <code>#FFCE7C</code>, paw and heart <code>#666D62</code>.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Colour</h2>
+    <p class="lead">Six global colours are set in the site's Elementor kit; the paw olive comes from the logo. The pairing is warm honey on deep aubergine, softened with a pale lilac.</p>
+    <div class="grid g4">
+      <div class="swatch"><div class="chip" style="background:#261A36;color:#FECE7C">Aa</div><div class="meta"><b>Aubergine</b><code>#261A36</code><br>Headings, body text, dark sections</div></div>
+      <div class="swatch"><div class="chip" style="background:#FECE7C;color:#261A36">Aa</div><div class="meta"><b>Honey</b><code>#FECE7C</code><br>Signature accent: logo, buttons, eyebrows</div></div>
+      <div class="swatch"><div class="chip" style="background:#FF9C00;color:#261A36">Aa</div><div class="meta"><b>Orange</b><code>#FF9C00</code><br>Hover, highlights, quote marks</div></div>
+      <div class="swatch"><div class="chip" style="background:#E8E8F9;color:#261A36">Aa</div><div class="meta"><b>Lilac</b><code>#E8E8F9</code><br>Soft backgrounds, wave dividers</div></div>
+      <div class="swatch"><div class="chip" style="background:#666D62;color:#fff">Aa</div><div class="meta"><b>Paw olive</b><code>#666D62</code><br>Logo paw and heart (not used in UI yet)</div></div>
+      <div class="swatch"><div class="chip" style="background:#292524;color:#FECE7C">Aa</div><div class="meta"><b>Espresso</b><code>#292524</code><br>Dark overlay on photos, footer</div></div>
+      <div class="swatch"><div class="chip" style="background:#FFFFFF;color:#261A36;border-bottom:1px solid #eee">Aa</div><div class="meta"><b>White</b><code>#FFFFFF</code></div></div>
+      <div class="swatch"><div class="chip" style="background:#000;color:#FECE7C">Aa</div><div class="meta"><b>Black</b><code>#000000</code><br>Button text on honey</div></div>
+    </div>
+
+    <h3 style="margin-top:40px">Contrast (WCAG 2)</h3>
+    <table>
+      <tr><th>Foreground / background</th><th>Ratio</th><th>Body text (4.5)</th></tr>
+      <tr><td>Aubergine on white</td><td>16.4</td><td class="pass">Pass</td></tr>
+      <tr><td>Aubergine on lilac</td><td>13.5</td><td class="pass">Pass</td></tr>
+      <tr><td>Aubergine on honey</td><td>11.2</td><td class="pass">Pass</td></tr>
+      <tr><td>Honey on aubergine</td><td>11.2</td><td class="pass">Pass</td></tr>
+      <tr><td>Orange on aubergine</td><td>7.8</td><td class="pass">Pass</td></tr>
+      <tr><td>Paw olive on white</td><td>5.4</td><td class="pass">Pass</td></tr>
+      <tr><td>Orange on white</td><td>2.1</td><td class="fail">Fail: never use for text on light</td></tr>
+      <tr><td>Honey on white</td><td>1.5</td><td class="fail">Fail: honey is a fill colour, not a text colour on light</td></tr>
+    </table>
+    <p class="note">The current site also still carries Elementor's unused defaults (<code>#6EC1E4</code>, <code>#54595F</code>, <code>#7A7A7A</code>, <code>#61CE70</code>) and Astra's <code>#0170B9</code>. These are not part of the brand.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Typography</h2>
+    <p class="lead">A chunky, friendly display face paired with a clean grotesque. Both are Google Fonts (SIL OFL) and are self-hosted in <code>brand/fonts/</code>.</p>
+    <div class="grid g2">
+      <div>
+        <p class="note">Display: headings, phone number, eyebrows</p>
+        <p class="specimen-display">Changa One</p>
+        <p class="glyphs" style="font-family:var(--chello-font-display)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 € &amp; ’ !?</p>
+        <p class="note">Weight 400 only (plus italic). Used for H1–H4 at 50 / 50 / 25 / 20 px.</p>
+      </div>
+      <div>
+        <p class="note">Body: copy, navigation, buttons</p>
+        <p class="specimen-body">Work Sans</p>
+        <p class="glyphs" style="font-family:var(--chello-font-body)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 € &amp; ’ !?</p>
+        <p class="note">Variable 300–800. The site uses 400 for body (16/24 px) and 700 for buttons.</p>
+      </div>
+    </div>
+    <div class="scale" style="margin-top:32px">
+      <div><span class="l">H1 · 50px</span><span style="font-family:var(--chello-font-display);font-size:50px;line-height:1.1">Wij bieden de zorg die uw hond verdient.</span></div>
+      <div><span class="l">H2 · 40px honey</span><span style="font-family:var(--chello-font-display);font-size:40px;color:var(--chello-orange)">Bel ons 0491 43 40 44</span></div>
+      <div><span class="l">H3 · 25px</span><span style="font-family:var(--chello-font-display);font-size:25px">Honden Oppas</span></div>
+      <div><span class="l">Eyebrow · 20px</span><span style="font-family:var(--chello-font-display);font-size:20px;color:#b07a10">Ons verhaal</span></div>
+      <div><span class="l">Body · 16/24</span><span style="font-size:16px;line-height:24px;max-width:60ch">Bij ons verblijft uw geliefde viervoeter niet in een kennel, maar in de huiselijke sfeer die uw hond gewoon is en absoluut verdient.</span></div>
+    </div>
+    <p class="note">The honey eyebrow and phone number are shown darker here because honey fails as text on white. On the live site they sit on dark photos or aubergine.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Motifs</h2>
+    <p class="lead">Recurring shapes on the current site.</p>
+    <div class="grid g2">
+      <div>
+        <h3>Soft wave dividers</h3>
+        <svg class="wave" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><rect width="1000" height="80" fill="#261A36"/><path d="M0 40 C 200 0, 400 80, 600 40 S 900 10, 1000 40 V80 H0Z" fill="#E8E8F9"/></svg>
+        <p class="note">Elementor shape dividers in lilac between the hero and content sections.</p>
+      </div>
+      <div>
+        <h3>Paw, heart, dog</h3>
+        <p class="note">From the logo: a paw print, a hand-drawn heart, and the dog silhouette. Good candidates for small brand marks, bullets or patterns in the new design. The line icons now on the site (<code>assets/_legacy-template-stock</code>) are from the Astra starter template, not the brand.</p>
+      </div>
+      <div>
+        <h3>Cut-out photography</h3>
+        <p class="note">Team and dog portraits are cut out with brush-stroke edges (<code>assets/images/team/*-cutout.png</code>). It's playful and handmade.</p>
+      </div>
+      <div>
+        <h3>Rounded pill buttons</h3>
+        <p class="note">Honey fill with black Work Sans bold text, fully rounded. (Noted for reference only. Components will be redesigned.)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Photography</h2>
+    <p class="lead">Real photos of real guests: big fluffy dogs (Newfoundlanders, Golden Retrievers), in the garden, on the play field, on the sofa. Warm, homey, unpolished, and that is the point: "geen kennels". The hero puppy is stock-like but sets the warm golden tone.</p>
+    <h3>Hero</h3>
+    <div class="photos">
+      <figure><img src="../assets/images/hero/hero-golden-puppy-desktop.jpg" alt=""><figcaption>hero-golden-puppy-desktop.jpg</figcaption></figure>
+      <figure><img src="../assets/images/hero/hero-golden-puppy-mobile.jpg" alt=""><figcaption>hero-golden-puppy-mobile.jpg</figcaption></figure>
+      <figure><img src="../assets/images/hero/hero-speelweide.webp" alt=""><figcaption>hero-speelweide.webp</figcaption></figure>
+    </div>
+    <h3 style="margin-top:28px">Hotel &amp; story</h3>
+    <div class="photos">
+      <figure><img src="../assets/images/hotel/chello-in-memoriam.jpg" alt=""><figcaption>chello-in-memoriam.jpg</figcaption></figure>
+      <figure><img src="../assets/images/hotel/vakantieverblijf-babs.jpg" alt=""><figcaption>vakantieverblijf-babs.jpg</figcaption></figure>
+      <figure><img src="../assets/images/hotel/dagverblijf-shadow.jpg" alt=""><figcaption>dagverblijf-shadow.jpg</figcaption></figure>
+      <figure><img src="../assets/images/hotel/honden-op-ligbed-tuin.jpg" alt=""><figcaption>honden-op-ligbed-tuin.jpg</figcaption></figure>
+      <figure><img src="../assets/images/hotel/newfoundlanders-in-gras.jpg" alt=""><figcaption>newfoundlanders-in-gras.jpg</figcaption></figure>
+      <figure><img class="cut" src="../assets/images/hotel/hond-in-hangmat-cutout.png" alt=""><figcaption>hond-in-hangmat-cutout.png</figcaption></figure>
+    </div>
+    <h3 style="margin-top:28px">Team</h3>
+    <div class="photos">
+      <figure><img src="../assets/images/team/team-groepsfoto.jpg" alt=""><figcaption>team-groepsfoto.jpg</figcaption></figure>
+      <figure><img class="cut" src="../assets/images/team/nathalie-met-ozzy-cutout.png" alt=""><figcaption>nathalie-met-ozzy-cutout.png</figcaption></figure>
+      <figure><img class="cut" src="../assets/images/team/dominique-wandeling-cutout.png" alt=""><figcaption>dominique-wandeling-cutout.png</figcaption></figure>
+      <figure><img class="cut" src="../assets/images/team/hond-marie-cutout.png" alt=""><figcaption>hond-marie-cutout.png</figcaption></figure>
+      <figure><img class="cut" src="../assets/images/team/hond-ozzy-cutout.png" alt=""><figcaption>hond-ozzy-cutout.png</figcaption></figure>
+      <figure><img class="cut" src="../assets/images/team/hond-odette-cutout.png" alt=""><figcaption>hond-odette-cutout.png</figcaption></figure>
+    </div>
+    <h3 style="margin-top:28px">Privé speelweide</h3>
+    <div class="photos">
+      <figure><img src="../assets/images/speelweide/speelweide-overzicht.webp" alt=""><figcaption>speelweide-overzicht.webp</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-01.webp" alt=""><figcaption>speelweide-sfeer-01</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-02.webp" alt=""><figcaption>speelweide-sfeer-02</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-03.webp" alt=""><figcaption>speelweide-sfeer-03</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-04.webp" alt=""><figcaption>speelweide-sfeer-04</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-05.webp" alt=""><figcaption>speelweide-sfeer-05</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-06.webp" alt=""><figcaption>speelweide-sfeer-06</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-07.webp" alt=""><figcaption>speelweide-sfeer-07</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-08.webp" alt=""><figcaption>speelweide-sfeer-08</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-09.webp" alt=""><figcaption>speelweide-sfeer-09</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-10.webp" alt=""><figcaption>speelweide-sfeer-10</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-11.webp" alt=""><figcaption>speelweide-sfeer-11</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-12.webp" alt=""><figcaption>speelweide-sfeer-12</figcaption></figure>
+      <figure><img src="../assets/images/speelweide/speelweide-sfeer-13.webp" alt=""><figcaption>speelweide-sfeer-13</figcaption></figure>
+      <figure><img src="../assets/images/press/nieuwsblad-artikel-2023.webp" alt=""><figcaption>press/nieuwsblad-artikel-2023</figcaption></figure>
+    </div>
+    <div class="warn">Most photos are small (600–1200 px wide). For a modern full-bleed design, ask the client for the original phone photos and new shots of the hotel interior, the garden and Nathalie with guests.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Voice &amp; tone</h2>
+    <p class="lead">Dutch (Flemish), warm and personal, written by Nathalie in the first person. Mixes "u" and "je/jij". Pick one for the new site; "je" fits the familiar tone better.</p>
+    <div class="grid g2">
+      <div>
+        <h3>Key messages</h3>
+        <ul class="tight">
+          <li>Geen kennels: honden verblijven in huiselijke, familiale sfeer</li>
+          <li>Kleinschalig: max. 10 honden, persoonlijke aandacht</li>
+          <li>Opgenomen in de roedel: dagelijkse uitstap in de natuur, speeltijd in de tuin</li>
+          <li>Alle rassen en leeftijden welkom (ook pups)</li>
+          <li>Een eerbetoon aan Chello, Nathalie's overleden hond</li>
+          <li>Privé speelweide: veilig omheind, enkel jij en je hond</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Existing lines worth keeping</h3>
+        <ul class="tight">
+          <li>"Wij bieden de zorg die uw hond verdient."</li>
+          <li>"Uw hond staat bij ons op de eerste plaats."</li>
+          <li>"Alle hondenrassen zijn welkom!"</li>
+          <li>"Waar vrolijke staartkwispels de symfonie vormen"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Rechtstraat 39, 9080 Lochristi · +32 491 43 40 44 · contact@chellos-hondenparadijs.be<br>
+    Full content: <code>content/pages/*.md</code> · facts, prices, forms: <code>content/site-info.md</code> · tokens: <code>brand/tokens.css</code>, <code>brand/tokens.json</code>
+  </div>
+</footer>
+</body>
+</html>

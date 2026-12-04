@@ -1,0 +1,35 @@
+/* Chello's Hondenparadijs: brand tokens
+   Taken from the live site (Elementor kit global colors + computed styles), 2026-12-04.
+   These describe the CURRENT brand. They are a starting point for the new site, not a component library. */
+
+@import url("./fonts/fonts.css");
+
+:root {
+  /* Core palette (Elementor global colors) */
+  --chello-aubergine: #261A36;   /* primary text + headings; the dark base */
+  --chello-honey:     #FECE7C;   /* signature yellow: logo dog, buttons, accents */
+  --chello-orange:    #FF9C00;   /* hover / highlight, quote marks */
+  --chello-lilac:     #E8E8F9;   /* soft section background, wave dividers */
+  --chello-white:     #FFFFFF;
+  --chello-black:     #000000;   /* button text on honey */
+
+  /* From the logo artwork */
+  --chello-logo-honey: #FFCE7C;  /* dog + wordmark (≈ honey) */
+  --chello-paw-olive:  #666D62;  /* paw print + heart outline */
+
+  /* Supporting neutrals seen on the site */
+  --chello-espresso:  #292524;   /* dark photo overlay / footer */
+  --chello-mist:      #F5F5F6;
+
+  /* Typography */
+  --chello-font-display: "Changa One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --chello-font-body:    "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Type scale on the current site (desktop) */
+  --chello-h1: 50px;   /* Changa One 400 */
+  --chello-h2: 50px;   /* 40px for the phone number line */
+  --chello-h3: 25px;
+  --chello-eyebrow: 20px; /* H4, Changa One, honey */
+  --chello-body: 16px;  /* Work Sans 400, line-height 24px */
+  --chello-button: 16px; /* Work Sans 700 (15px in hero) */
+}

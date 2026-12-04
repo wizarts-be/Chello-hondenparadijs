@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chello's Brand Guide</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE: warm, homely, a little playful, like the hotel itself; calm reference document for the team
+   IDEA: a dog-hotel welcome folder: honey on aubergine, real photos, the logo's paw + heart as marks
+   PICTURE: the golden puppy hero with the logo, as the site greets visitors today
+   COLOUR and TYPE: aubergine #261A36 dominant, honey #FECE7C support, orange #FF9C00 accent, lilac #E8E8F9 grounds; Changa One + Work Sans
+   LAYOUT: full-width bands, sticky section links, swatches/type/photos in grids, stacks on phones */
+:root{color-scheme:light;--au:#261A36;--honey:#FECE7C;--or:#FF9C00;--lilac:#E8E8F9;--olive:#666D62;--esp:#292524;--muted:#5b5266;--line:#ece9f1;
+--d:"Changa One","Arial Rounded MT Bold",system-ui,sans-serif;--b:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--au);font:16px/1.55 var(--b);overflow-x:clip}
+.in{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:10px}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 14px}
+.lead{max-width:68ch;color:var(--muted);margin-bottom:32px}
+.note{font-size:14px;color:var(--muted)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--au) url("images/hero/hero-golden-puppy-desktop.jpg") 70% 40%/cover;min-height:min(86vh,720px);display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,26,54,.92) 0%,rgba(38,26,54,.7) 42%,rgba(38,26,54,.05) 75%)}
+.hero .in{position:relative;width:100%;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(70px,9vw,120px)}
+.hero img.logo{width:132px;height:auto;margin-bottom:28px}
+.hero .k{font-family:var(--d);color:var(--honey);font-size:20px;margin-bottom:10px}
+.hero h1{font-size:clamp(44px,7vw,84px);max-width:11ch;margin-bottom:18px}
+.hero p{max-width:46ch;color:#e9e4f0;font-size:17px}
+.wave{display:block;width:100%;height:60px;margin-top:-59px;position:relative}
+
+/* nav */
+nav.sec{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.sec .in{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+nav.sec a{flex:none;color:var(--au);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px}
+nav.sec a:hover,nav.sec a:focus-visible{background:var(--lilac);outline:none}
+@media(max-width:900px){nav.sec{position:static}}
+
+.lil{background:var(--lilac)}
+.dark{background:var(--au);color:#fff}.dark .lead,.dark .note{color:#cfc7db}
+
+/* summary */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px;background:var(--line);border-radius:6px;overflow:hidden}
+.facts div{background:#fff;padding:18px 20px}
+.facts b{display:block;font-family:var(--d);font-weight:400;font-size:22px;line-height:1.15;margin-bottom:4px}
+
+/* logo */
+.lt{border-radius:6px;display:grid;place-items:center;aspect-ratio:4/3}
+.lt img{width:130px;height:auto}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+.warn{background:#FFF4DF;border-left:4px solid var(--or);padding:14px 18px;font-size:15px;margin-top:24px;border-radius:0 6px 6px 0;color:var(--au)}
+
+/* colour */
+.sw{border-radius:6px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.chip{height:120px;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:var(--d);font-size:24px}
+.meta{padding:12px 14px 14px;font-size:13px;color:var(--muted)}
+.meta b{display:block;font-size:16px;color:var(--au)}
+.copy{font:inherit;font-size:12px;background:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-top:8px;cursor:pointer;color:var(--au);min-height:30px}
+.copy:focus-visible{outline:2px solid var(--or)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border-radius:6px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:#1c7c3a;font-weight:600}.no{color:#b3261e;font-weight:600}
+
+/* type */
+.sd{font-family:var(--d);font-size:clamp(52px,8vw,104px);line-height:.95;margin:6px 0 10px}
+.sb{font-family:var(--b);font-size:clamp(44px,7vw,88px);line-height:.95;margin:6px 0 10px;letter-spacing:-.02em}
+.gl{font-size:19px;color:var(--muted);word-break:break-all}
+.scale>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.scale .l{width:150px;flex:none;font-size:13px;color:var(--muted)}
+
+/* photos */
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin-bottom:34px}
+.ph figure{margin:0}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;background:var(--lilac)}
+.ph img.c{object-fit:contain}
+.ph figcaption{font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+
+ul.t{margin:0;padding-left:20px}ul.t li{margin:6px 0}
+.pages{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pg{background:#fff;border-radius:6px;padding:18px 20px}
+.pg small{display:block;color:var(--muted);font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
+ol.q{margin:0;padding-left:22px}ol.q li{margin:10px 0;max-width:75ch}
+footer{padding:36px max(5vw,16px) 56px;font-size:14px;color:#cfc7db;background:var(--esp)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:600px){.hero{min-height:620px;background-position:72% 30%}.hero::before{background:linear-gradient(0deg,rgba(38,26,54,.95) 30%,rgba(38,26,54,.35) 80%)}table{font-size:13px}.scale .l{width:100%}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <img class="logo" src="logo/chellos-logo.png" alt="Chello's Hondenparadijs logo">
+    <p class="k">Brand guide · team reference</p>
+    <h1>Chello's Hondenparadijs</h1>
+    <p>A small family-run dog hotel and private play field in Lochristi. This guide covers the brand as it exists today (logo, colour, type, photos and voice) and is the starting point for the new site. UI and components will be designed fresh.</p>
+  </div>
+</header>
+<svg class="wave" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 220 0, 420 60, 640 28 S 900 6, 1000 26 V60 H0Z" fill="#fff"/></svg>
+
+<nav class="sec" aria-label="Sections"><div class="in">
+  <a href="#overview">Overview</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#motifs">Motifs</a><a href="#photos">Photos</a><a href="#voice">Voice</a><a href="#content">Content</a><a href="#open">Open questions</a>
+</div></nav>
+
+<section class="band" id="overview"><div class="in">
+  <h2>At a glance</h2>
+  <p class="lead">The brand in one line: <b>a home, not a kennel</b>. Warm honey on deep aubergine, chunky friendly headings, and real photos of big, happy dogs.</p>
+  <div class="facts">
+    <div><b>No kennels</b><span class="note">Dogs live in the house and join the pack</span></div>
+    <div><b>Max. 10 dogs</b><span class="note">Small scale, personal attention</span></div>
+    <div><b>Lochristi (BE)</b><span class="note">Rechtstraat 39, 9080 Lochristi</span></div>
+    <div><b>Since Chello</b><span class="note">Named after Nathalie's late dog (passed away summer 2018)</span></div>
+  </div>
+</div></section>
+
+<section class="band lil" id="logo"><div class="in">
+  <h2>Logo</h2>
+  <p class="lead">A honey-coloured, Newfoundlander-style dog over an olive paw print, framed by a hand-drawn heart, with the wordmark CHELLO'S and HONDENPARADIJS arching over the top.</p>
+  <div class="grid g4">
+    <div><div class="lt" style="background:#fff"><img src="logo/chellos-logo.png" alt="Logo on white"></div><div class="cap">On white: the honey wordmark nearly disappears. Avoid.</div></div>
+    <div><div class="lt" style="background:var(--au)"><img src="logo/chellos-logo.png" alt="Logo on aubergine"></div><div class="cap">On aubergine: the strongest version</div></div>
+    <div><div class="lt" style="background:var(--esp)"><img src="logo/chellos-logo.png" alt="Logo on espresso"></div><div class="cap">On espresso: works for the footer</div></div>
+    <div><div class="lt" style="background:url('images/hero/hero-golden-puppy-desktop.jpg') 60% 40%/cover"><img src="logo/chellos-logo.png" alt="Logo on photo"></div><div class="cap">On photos, as in the current header</div></div>
+  </div>
+  <div class="warn"><b>Only a 140 × 140 px PNG exists online.</b> We need the original vector (SVG, AI or PDF) from the client; otherwise the logo has to be redrawn. Logo colours: dog and wordmark <code>#FFCE7C</code>, paw and heart <code>#666D62</code>.</div>
+</div></section>
+
+<section class="band" id="colour"><div class="in">
+  <h2>Colour</h2>
+  <p class="lead">Six colours are set as globals on the current site; the olive comes from the logo's paw. Aubergine leads, honey is the signature, orange is a small accent, and lilac softens the backgrounds.</p>
+  <div class="grid g4" id="sw"></div>
+
+  <h3 style="margin-top:44px">Contrast (WCAG 2, body text needs 4.5)</h3>
+  <table>
+    <thead><tr><th>Text on background</th><th>Ratio</th><th>Body text</th></tr></thead>
+    <tbody>
+      <tr><td>Aubergine on white</td><td class="n">16.4</td><td class="ok">Pass</td></tr>
+      <tr><td>Aubergine on lilac</td><td class="n">13.5</td><td class="ok">Pass</td></tr>
+      <tr><td>Aubergine on honey</td><td class="n">11.2</td><td class="ok">Pass</td></tr>
+      <tr><td>Honey on aubergine</td><td class="n">11.2</td><td class="ok">Pass</td></tr>
+      <tr><td>Orange on aubergine</td><td class="n">7.8</td><td class="ok">Pass</td></tr>
+      <tr><td>Olive on white</td><td class="n">5.4</td><td class="ok">Pass</td></tr>
+      <tr><td>Orange on white</td><td class="n">2.1</td><td class="no">Fail: never use as text on light grounds</td></tr>
+      <tr><td>Honey on white</td><td class="n">1.5</td><td class="no">Fail: honey is a fill colour on light grounds</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:14px">The old site also carries leftover theme defaults (<code>#6EC1E4</code>, <code>#54595F</code>, <code>#7A7A7A</code>, <code>#61CE70</code>, <code>#0170B9</code>). They aren't part of the brand, so drop them.</p>
+</div></section>
+
+<section class="band lil" id="type"><div class="in">
+  <h2>Typography</h2>
+  <p class="lead">A chunky, friendly display face paired with a clean grotesque. Both are free Google Fonts (SIL Open Font License).</p>
+  <div class="grid g2">
+    <div>
+      <p class="note">Display: headings, phone number, eyebrows</p>
+      <p class="sd">Changa One</p>
+      <p class="gl" style="font-family:var(--d)">Aa Bb Cc Dd Ee Ff Gg 0123456789 € &amp; ! ?</p>
+      <p class="note">Regular 400 + italic only. Never set body text in it.</p>
+    </div>
+    <div>
+      <p class="note">Body: copy, navigation, buttons</p>
+      <p class="sb">Work Sans</p>
+      <p class="gl">Aa Bb Cc Dd Ee Ff Gg 0123456789 € &amp; ! ?</p>
+      <p class="note">Variable 300–800. The site uses 400 for body and 700 for buttons.</p>
+    </div>
+  </div>
+  <div class="scale" style="margin-top:36px">
+    <div><span class="l">H1 · 50 px</span><span style="font-family:var(--d);font-size:clamp(32px,5vw,50px);line-height:1.05">Wij bieden de zorg die uw hond verdient.</span></div>
+    <div><span class="l">H2 · 40–50 px</span><span style="font-family:var(--d);font-size:clamp(28px,4vw,40px)">Bel ons 0491 43 40 44</span></div>
+    <div><span class="l">H3 · 25 px</span><span style="font-family:var(--d);font-size:25px">Honden oppas</span></div>
+    <div><span class="l">Eyebrow · 20 px, honey on dark</span><span style="font-family:var(--d);font-size:20px;background:var(--au);color:var(--honey);padding:2px 10px;border-radius:4px">Ons verhaal</span></div>
+    <div><span class="l">Body · 16/24 px</span><span style="max-width:62ch">Bij ons verblijft uw geliefde viervoeter niet in een kennel, maar in de huiselijke sfeer die uw hond gewoon is en absoluut verdient.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="motifs"><div class="in">
+  <h2>Motifs</h2>
+  <p class="lead">Shapes that keep coming back and are worth carrying into the new design.</p>
+  <div class="grid g2">
+    <div><h3>Soft waves</h3><svg viewBox="0 0 400 70" style="width:100%;height:70px;display:block;border-radius:6px" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="70" fill="#261A36"/><path d="M0 36 C 90 6, 170 66, 260 34 S 360 14, 400 32 V70 H0Z" fill="#E8E8F9"/></svg><p class="note" style="margin-top:10px">Lilac wave dividers between sections, like this page's header.</p></div>
+    <div><h3>Paw, heart, dog</h3><p class="note">The three parts of the logo. They work well as small brand marks, list bullets or a light pattern. The current line icons come from a theme template and aren't brand assets.</p></div>
+    <div><h3>Cut-out portraits</h3><p class="note">Team and dog photos are cut out with brush-stroke edges. It's playful and handmade, and suits the "family" story.</p></div>
+    <div><h3>Pill shapes</h3><p class="note">Fully rounded honey fills with bold dark text. Noted for character only; components will be redesigned.</p></div>
+  </div>
+</div></section>
+
+<section class="band lil" id="photos"><div class="in">
+  <h2>Photography</h2>
+  <p class="lead">Real photos of real guests: big fluffy dogs in the garden, on the play field, on the sofa. Warm and homely, and unpolished on purpose, because it proves "no kennels". The golden puppy hero sets the warm tone.</p>
+  <div id="gal"></div>
+  <div class="warn">Most photos are 600–1200 px wide, too small for full-bleed layouts. Ask the client for the original phone photos, plus new shots of the house interior, the garden and Nathalie with guests.</div>
+</div></section>
+
+<section class="band" id="voice"><div class="in">
+  <h2>Voice &amp; tone</h2>
+  <p class="lead">Flemish Dutch, warm and personal, written by Nathalie in the first person. The current site mixes formal <i>u</i> and informal <i>je</i>; the new site should pick one. <i>Je</i> fits the family tone best.</p>
+  <div class="grid g2">
+    <div><h3>Key messages</h3><ul class="t">
+      <li>No kennels: dogs stay in a homely, family setting</li>
+      <li>Small scale: max. 10 dogs, individual attention</li>
+      <li>Part of the pack: daily walks in nature, play time in the garden</li>
+      <li>All breeds and ages welcome, puppies included</li>
+      <li>A tribute to Chello, Nathalie's late dog</li>
+      <li>Private play field: fenced and safe, just you and your dog</li>
+    </ul></div>
+    <div><h3>Lines worth keeping</h3><ul class="t">
+      <li>"Wij bieden de zorg die uw hond verdient."</li>
+      <li>"Uw hond staat bij ons op de eerste plaats."</li>
+      <li>"Alle hondenrassen zijn welkom!"</li>
+      <li>"Waar vrolijke staartkwispels de symfonie vormen"</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band lil" id="content"><div class="in">
+  <h2>What's on the site today</h2>
+  <p class="lead">Six pages. The full text of each is saved in the project folder under <code>content/pages/</code>.</p>
+  <div class="pages">
+    <div class="pg"><small>/</small><h3>Home</h3><p class="note">Hero with phone number, Chello's story, services (oppas, training, grooming), holiday and day stays, video, 8 FAQs.</p></div>
+    <div class="pg"><small>/honden-losloopweide-te-lochristi</small><h3>Privé speelweide</h3><p class="note">Private off-leash field, why choose it, Het Nieuwsblad article (2023), 13 photos, SimplyBook booking.</p></div>
+    <div class="pg"><small>/over-ons/</small><h3>Wie we zijn + tarieven</h3><p class="note">Nathalie, Dominique and the dogs Marie, Ozzy and Odette, then the price list.</p></div>
+    <div class="pg"><small>/contact/</small><h3>Contact</h3><p class="note">Booking form with 9 fields (dates, with or without overnight stay), address, map.</p></div>
+    <div class="pg"><small>/privacybeleid/ · /algemene-voorwaarden/</small><h3>Legal</h3><p class="note">Privacy policy and terms.</p></div>
+  </div>
+  <h3 style="margin-top:40px">Current prices (Tarieven page)</h3>
+  <table class="stack">
+    <thead><tr><th>Service</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td>Holiday stay, per dog</td><td class="n">€35 / day</td></tr>
+      <tr><td>Holiday stay, 2 dogs, same owner</td><td class="n">€55 / day</td></tr>
+      <tr><td>Day care, per dog</td><td class="n">€25 / day</td></tr>
+      <tr><td>Wash &amp; dry: small · medium · large · extra large</td><td class="n">€15 · €20 · €25 · €35</td></tr>
+      <tr><td>Training</td><td class="n">€30</td></tr>
+      <tr><td>Pick-up / drop-off</td><td class="n">On request</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:14px">Contact: +32 491 43 40 44 · contact@chellos-hondenparadijs.be · <a href="https://www.instagram.com/chellos_hondenparadijs/" style="color:var(--au)">Instagram</a> · <a href="https://www.facebook.com/chelloshondenparadijs/" style="color:var(--au)">Facebook</a></p>
+</div></section>
+
+<section class="band dark" id="open"><div class="in">
+  <h2>Open questions for the client</h2>
+  <p class="lead">These need answers before or during the build.</p>
+  <ol class="q">
+    <li><b>Logo source file.</b> Only a 140 px PNG is online. Can we get the vector or a high-res file?</li>
+    <li><b>Prices don't match.</b> The Tarieven page says €35/day (€55 for 2 dogs); the homepage FAQ says €30/night (€50). Which is current?</li>
+    <li><b>Photos.</b> Can we get the originals in full resolution, and plan a few new shots?</li>
+    <li><b>Play field prices.</b> These only appear inside the SimplyBook tool. Do we show them on the site?</li>
+    <li><b>SSL certificate.</b> The current certificate is issued for the hosting company's domain, not chellos-hondenparadijs.be. This gets fixed with the new site.</li>
+  </ol>
+</div></section>
+
+<footer><div class="in"><span>Chello's Hondenparadijs · Rechtstraat 39, 9080 Lochristi</span><span>Scraped from chellos-hondenparadijs.be on 4 Dec 2026</span></div></footer>
+
+<script>
+{
+const C=[["Aubergine","#261A36","Headings, body text, dark sections","#FECE7C"],["Honey","#FECE7C","Signature: logo, buttons, eyebrows","#261A36"],["Orange","#FF9C00","Small accent: hover, highlights, quote marks","#261A36"],["Lilac","#E8E8F9","Soft backgrounds, wave dividers","#261A36"],["Paw olive","#666D62","Logo paw and heart","#FFFFFF"],["Espresso","#292524","Photo overlays, footer","#FECE7C"],["White","#FFFFFF","Main background","#261A36"],["Black","#000000","Text on honey","#FECE7C"]];
+document.getElementById('sw').innerHTML=C.map(([n,h,u,f])=>`<div class="sw"><div class="chip" style="background:${h};color:${f}">Aa</div><div class="meta"><b>${n}</b><code>${h}</code><br>${u}<br><button class="copy" data-hex="${h}">Copy hex</button></div></div>`).join('');
+document.getElementById('sw').addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex);b.textContent='Copied';}catch(err){b.textContent=b.dataset.hex;}setTimeout(()=>{b.textContent='Copy hex'},1400);});
+const sp=Array.from({length:13},(_,i)=>'speelweide/speelweide-sfeer-'+String(i+1).padStart(2,'0')+'.webp');
+const G=[["Hero",["hero/hero-golden-puppy-desktop.jpg","hero/hero-golden-puppy-mobile.jpg","hero/hero-speelweide.webp"]],
+["Hotel & story",["hotel/chello-in-memoriam.jpg","hotel/vakantieverblijf-babs.jpg","hotel/dagverblijf-shadow.jpg","hotel/honden-op-ligbed-tuin.jpg","hotel/newfoundlanders-in-gras.jpg","hotel/hond-in-hangmat-cutout.png"]],
+["Team & own dogs",["team/team-groepsfoto.jpg","team/nathalie-met-ozzy-cutout.png","team/dominique-wandeling-cutout.png","team/hond-marie-cutout.png","team/hond-ozzy-cutout.png","team/hond-odette-cutout.png"]],
+["Private play field & press",["speelweide/speelweide-overzicht.webp",...sp,"press/nieuwsblad-artikel-2023.webp"]]];
+document.getElementById('gal').innerHTML=G.map(([t,a])=>`<h3>${t}</h3><div class="ph">${a.map(p=>`<figure><img loading="lazy" ${p.includes('cutout')?'class="c" ':''}src="images/${p}" alt=""><figcaption>${p.split('/').pop()}</figcaption></figure>`).join('')}</div>`).join('');
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>
