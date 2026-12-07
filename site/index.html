@@ -16,17 +16,17 @@
 <header class="nav">
   <div class="container nav__in">
     <a class="nav__logo" href="index.html" aria-label="Chello’s Hondenparadijs, naar de startpagina"><img src="img/chellos-logo.png" width="140" height="140" alt=""></a>
-    <nav aria-label="Hoofdmenu"><ul class="nav__links"><li><a href="index.html" aria-current="page">Hondenhotel</a></li><li><a href="speelweide.html">Speelweide</a></li><li><a href="over-ons.html">Over ons</a></li><li><a href="tarieven.html">Tarieven</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <nav aria-label="Hoofdmenu"><ul class="nav__links"><li><a href="index.html" aria-current="page">Hondenhotel</a></li><li><a href="speelweide.html">Speelweide</a></li><li><a href="over-ons.html">Over ons</a></li><li><a href="tarieven.html">Tarieven</a></li><li><a href="contact.html">Contact</a></li><li class="nav__glide" aria-hidden="true"></li></ul></nav>
     <div class="nav__end">
       <a class="nav__tel" href="tel:+32491434044">0491 43 40 44</a>
-      <a class="btn btn--small" href="contact.html#aanvraag">Verblijf aanvragen</a>
+      <a class="btn btn--small" href="contact.html#aanvraag">Verblijf aanvragen<span class="btn__chip" aria-hidden="true"><svg class="ico ico--paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="5" cy="10" rx="2.3" ry="3"/><ellipse cx="9.4" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="14.6" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="19" cy="10" rx="2.3" ry="3"/><path d="M12 11c-3.3 0-6.5 4.2-6.5 7 0 2 1.6 3 3.3 3 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.7 0 3.3-1 3.3-3 0-2.8-3.2-7-6.5-7z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet"><i aria-hidden="true"></i><span>Menu</span></button>
   </div>
 </header>
 <div class="sheet" id="sheet" hidden>
   <a class="sheet__big" href="index.html" aria-current="page">Hondenhotel</a><a class="sheet__big" href="speelweide.html">Speelweide</a><a class="sheet__big" href="over-ons.html">Over ons</a><a class="sheet__big" href="tarieven.html">Tarieven</a><a class="sheet__big" href="contact.html">Contact</a>
-  <div class="sheet__foot"><a class="btn" href="contact.html#aanvraag">Verblijf aanvragen</a><a class="tel" href="tel:+32491434044">0491 43 40 44</a></div>
+  <div class="sheet__foot"><a class="btn" href="contact.html#aanvraag">Verblijf aanvragen<span class="btn__chip" aria-hidden="true"><svg class="ico ico--paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="5" cy="10" rx="2.3" ry="3"/><ellipse cx="9.4" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="14.6" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="19" cy="10" rx="2.3" ry="3"/><path d="M12 11c-3.3 0-6.5 4.2-6.5 7 0 2 1.6 3 3.3 3 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.7 0 3.3-1 3.3-3 0-2.8-3.2-7-6.5-7z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="tel" href="tel:+32491434044">0491 43 40 44</a></div>
 </div>
 <main id="inhoud">
 <section class="vold" aria-labelledby="hero-title">
@@ -40,7 +40,7 @@
   <div class="vold__copy">
     <h1 id="hero-title">Hondenhotel en speelweide in Lochristi</h1>
     <p>Je hond logeert bij ons in huis, in een roedel van hoogstens tien.</p>
-    <a class="btn" href="contact.html#aanvraag">Verblijf aanvragen</a>
+    <a class="btn" href="contact.html#aanvraag">Verblijf aanvragen<span class="btn__chip" aria-hidden="true"><svg class="ico ico--paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="5" cy="10" rx="2.3" ry="3"/><ellipse cx="9.4" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="14.6" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="19" cy="10" rx="2.3" ry="3"/><path d="M12 11c-3.3 0-6.5 4.2-6.5 7 0 2 1.6 3 3.3 3 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.7 0 3.3-1 3.3-3 0-2.8-3.2-7-6.5-7z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
   <div class="vold__badge-wrap"><a class="vold__badge" href="speelweide.html"><span>Speelweide</span><span>per uur</span></a></div>
 </section>
@@ -64,7 +64,8 @@
 
 <section class="lilac" aria-label="Vakantieverblijf en dagverblijf">
   <div class="bleed stays" data-tabs>
-    <div class="stays__tabs" role="tablist" aria-label="Kies een verblijf">
+    <div class="stays__tabs" role="tablist" aria-label="Kies een verblijf" data-switch>
+      <span class="knob" aria-hidden="true"></span>
       <button type="button" role="tab" id="tab-vakantie" aria-controls="p-vakantie" aria-selected="true">Vakantieverblijf</button>
       <button type="button" role="tab" id="tab-dag" aria-controls="p-dag" aria-selected="false" tabindex="-1">Dagverblijf</button>
     </div>
@@ -73,7 +74,7 @@
         <h2>Logeren tot je terug bent</h2>
         <p>Je hond slaapt in huis en hoort bij de roedel. Zijn eigen voeding gaat mee, dat is beter voor zijn maag.</p>
         <p class="price"><b>€35</b><span>per dag, per hond</span></p>
-        <a class="link" href="tarieven.html">Alle tarieven</a>
+        <a class="link" href="tarieven.html">Alle tarieven <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <figure class="bleed__media"><img src="img/hotel/vakantieverblijf-babs-alt.jpg" width="1024" height="650" alt="Babs tijdens haar vakantieverblijf" loading="lazy"></figure>
     </div>
@@ -82,7 +83,7 @@
         <h2>Een dag bij ons, ’s avonds weer thuis</h2>
         <p>Voor een trouw, een dag shoppen of een lange werkdag. Je hond wandelt, ravot en rust bij ons.</p>
         <p class="price"><b>€25</b><span>per dag, per hond</span></p>
-        <a class="link" href="tarieven.html">Alle tarieven</a>
+        <a class="link" href="tarieven.html">Alle tarieven <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <figure class="bleed__media"><img src="img/hotel/dagverblijf-shadow.jpg" width="1024" height="650" alt="Shadow in de dagopvang, met Odette als gezelschap" loading="lazy"></figure>
     </div>
@@ -109,17 +110,17 @@
     <h2 id="sw-title">Een speelweide, alleen voor jouw hond</h2>
     <div class="sw-act">
       <p>Omheinde losloopweide met zwemvijver en hindernissen. Je huurt hem per uur.</p>
-      <a class="link" href="speelweide.html">Bekijk de speelweide</a>
+      <a class="link" href="speelweide.html">Bekijk de speelweide <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
-  <ul class="rail" tabindex="0" aria-label="Foto’s van de speelweide">
-    <li><img src="img/speelweide/speelweide-sfeer-01.webp" width="600" height="800" alt="Honden bij de hindernissen" loading="lazy"></li>
-    <li><img src="img/speelweide/speelweide-sfeer-07.webp" width="600" height="800" alt="Een hond zwemt met een gele bal" loading="lazy"></li>
-    <li><img src="img/speelweide/speelweide-sfeer-03.webp" width="600" height="800" alt="De loopbruggen naast de vijver" loading="lazy"></li>
-    <li><img src="img/speelweide/speelweide-sfeer-06.webp" width="600" height="800" alt="Twee honden aan de rand van de vijver" loading="lazy"></li>
-    <li><img src="img/speelweide/speelweide-sfeer-04.webp" width="600" height="1067" alt="Een bal tussen het hoge gras" loading="lazy"></li>
-    <li><img src="img/speelweide/speelweide-sfeer-13.webp" width="600" height="800" alt="De speelweide met zijn obstakels" loading="lazy"></li>
-  </ul>
+  <div class="rail" data-rail>
+    <ul class="rail__track" tabindex="0" aria-label="Foto’s van de speelweide"><li><img src="img/speelweide/speelweide-sfeer-03.webp" width="600" height="800" alt="De loopbruggen naast de vijver" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-07.webp" width="600" height="800" alt="Een hond zwemt met een gele bal" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-01.webp" width="600" height="800" alt="Honden bij de hindernissen" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-overzicht.webp" width="1024" height="768" alt="Vijf honden samen op de weide" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-12.webp" width="600" height="600" alt="Een hond in de schommel vol ballen" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-06.webp" width="600" height="800" alt="Twee honden aan de rand van de vijver" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-08.webp" width="600" height="800" alt="Een border collie in het speelhuisje" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-05.webp" width="600" height="450" alt="Newfoundlanders in de zwemvijver" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-04.webp" width="600" height="1067" alt="Een bal tussen het hoge gras" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-11.webp" width="600" height="800" alt="Een hond ligt op de loopbrug" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-02.webp" width="600" height="450" alt="Twee Newfoundlanders bij het voetbaldoel" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-09.webp" width="600" height="800" alt="Een golden retriever rolt in het gras" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-10.webp" width="600" height="800" alt="Een zwarte Newfoundlander op het gras" draggable="false" loading="lazy"></li><li><img src="img/speelweide/speelweide-sfeer-13.webp" width="600" height="800" alt="De weide met zijn obstakels" draggable="false" loading="lazy"></li></ul>
+    <div class="container rail__bar">
+      <div class="rail__prog" aria-hidden="true"><i></i></div>
+      <span class="rail__count" aria-live="polite">1 / 14</span>
+      <div class="rail__btns"><button class="round" type="button" data-dir="-1" aria-label="Vorige foto’s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="round" type="button" data-dir="1" aria-label="Volgende foto’s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
 </section>
 
 <section class="gap" aria-labelledby="bring-title">
@@ -127,7 +128,7 @@
     <div class="rows__head">
       <h2 id="bring-title">Dit neem je mee</h2>
       <p class="muted">Voederbakjes, dekentjes en manden hebben we zelf.</p>
-      <a class="link" href="tarieven.html#vragen">Meer vragen en antwoorden</a>
+      <a class="link" href="tarieven.html#vragen">Meer vragen en antwoorden <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <dl class="rows__body">
       <div><dt>Vaccinatieboekje</dt><dd>Van je hond, bij elk verblijf.</dd></div>
@@ -145,7 +146,7 @@
       <h2 id="chello-title">Vernoemd naar Chello</h2>
       <p>Chello was Nathalie’s hond, van kleine puppy tot grote vriend. Hij stierf in de zomer van 2018.</p>
       <p>Met dit hondenhotel eert ze hem: elke logé krijgt de zorg die Chello kreeg.</p>
-      <a class="link" href="over-ons.html">Maak kennis met de roedel</a>
+      <a class="link" href="over-ons.html">Maak kennis met de roedel <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -155,7 +156,7 @@
     <h2 id="close-title">Een plaatsje voor je hond?</h2>
     <div class="close__side">
       <p>Eerst maken we kennis, met je hond erbij. Daarna leggen we het verblijf vast.</p>
-      <a class="btn" href="contact.html#aanvraag">Verblijf aanvragen</a>
+      <a class="btn" href="contact.html#aanvraag">Verblijf aanvragen<span class="btn__chip" aria-hidden="true"><svg class="ico ico--paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="5" cy="10" rx="2.3" ry="3"/><ellipse cx="9.4" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="14.6" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="19" cy="10" rx="2.3" ry="3"/><path d="M12 11c-3.3 0-6.5 4.2-6.5 7 0 2 1.6 3 3.3 3 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.7 0 3.3-1 3.3-3 0-2.8-3.2-7-6.5-7z"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="tel" href="tel:+32491434044">0491 43 40 44</a>
     </div>
   </div>

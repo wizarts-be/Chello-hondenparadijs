@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Componenten, voorstel · Chello’s</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* ============ lab chrome ============ */
+body { line-height: 1.6; }
+.lab-head { padding: var(--space-3xl) 0 var(--space-2xl); }
+.lab-head h1 { font-size: var(--text-display-s); max-width: 22ch; }
+.lab-head p { margin-top: var(--space-md); max-width: 62ch; color: var(--color-muted); }
+.lab-sec { padding: var(--space-3xl) 0; border-top: 1px solid var(--color-rule); }
+.lab-sec > .container > h2 { font-size: var(--text-2xl); margin-bottom: var(--space-xs); }
+.lab-sec > .container > .intro { color: var(--color-muted); max-width: 64ch; margin-bottom: var(--space-xl); }
+.opt { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 10px; margin-right: var(--space-sm); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-field); font: 400 var(--text-lg)/1 var(--font-display); vertical-align: middle; }
+.opt-row { margin-top: var(--space-2xl); }
+.opt-row h3 { font-size: var(--text-xl); display: flex; align-items: center; }
+.opt-row > p { color: var(--color-muted); margin: var(--space-xs) 0 var(--space-lg); max-width: 64ch; }
+.surfaces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--radius-card); overflow: hidden; }
+.surfaces > div { display: grid; gap: var(--space-md); justify-items: start; align-content: start; padding: var(--space-xl) var(--space-lg); min-height: 210px; }
+.surfaces small { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.7; }
+@media (max-width: 60rem) { .surfaces { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .surfaces { grid-template-columns: minmax(0, 1fr); } }
+.inv { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.inv th, .inv td { text-align: left; vertical-align: top; padding: var(--space-sm) var(--space-sm) var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); }
+.inv thead th { border-bottom: 2px solid var(--color-ink); }
+.inv td:first-child { font-variant-numeric: tabular-nums; color: var(--color-muted); width: 2.5rem; }
+.inv code { font-size: 0.85em; background: var(--color-paper-2); padding: 1px 5px; border-radius: 4px; }
+.inv .bad { color: var(--color-error); font-weight: 700; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-xl); }
+.rules div { padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.rules b { display: block; font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); margin-bottom: var(--space-xs); }
+@media (max-width: 60rem) { .rules { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ surfaces: every component reads its colours from here ============ */
+.s-paper { background: var(--color-paper); color: var(--color-ink);
+  --btn-bg: var(--color-ink); --btn-fg: var(--color-paper); --btn-2: var(--color-field); --btn-2-fg: var(--color-ink);
+  --line: var(--color-accent); --chip: var(--color-paper-3); --chip-fg: var(--color-ink); --ring: var(--color-focus); }
+.s-lilac { background: var(--color-paper-2); color: var(--color-ink);
+  --btn-bg: var(--color-ink); --btn-fg: var(--color-paper); --btn-2: var(--color-field); --btn-2-fg: var(--color-ink);
+  --line: var(--color-accent); --chip: var(--color-paper); --chip-fg: var(--color-ink); --ring: var(--color-focus); }
+.s-honey { background: var(--color-field); color: var(--color-ink);
+  --btn-bg: var(--color-ink); --btn-fg: var(--color-field); --btn-2: var(--color-paper); --btn-2-fg: var(--color-ink);
+  --line: var(--color-ink); --chip: var(--color-field-2); --chip-fg: var(--color-ink); --ring: var(--color-ink); }
+.s-night { background: var(--color-night); color: var(--color-night-ink);
+  --btn-bg: var(--color-field); --btn-fg: var(--color-ink); --btn-2: var(--color-accent); --btn-2-fg: var(--color-ink);
+  --line: var(--color-field); --chip: var(--color-night-2); --chip-fg: var(--color-night-ink); --ring: var(--color-field); }
+
+/* ============ BUTTON: one shape. no border, ever. ============ */
+.c-btn { --h: 54px; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--h); padding: 0 26px; border: 0; border-radius: var(--radius-pill); background: var(--btn-bg); color: var(--btn-fg); font: 700 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color var(--dur-long) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.c-btn--s { --h: 44px; padding: 0 18px; font-size: var(--text-sm); }
+.c-btn:active { transform: scale(0.97); }
+.c-btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.c-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.c-btn[aria-busy="true"] { cursor: progress; }
+.c-btn[aria-busy="true"] .ico { animation: spin 900ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ico { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-long) var(--ease-out); }
+.ico--paw { fill: currentColor; stroke: none; }
+
+/* A · Vullen: the next brand colour rises up like water, the arrow steps forward */
+.hv-a::before { content: ""; position: absolute; z-index: -1; inset: -2px; background: var(--btn-2); border-radius: 46% 54% 0 0 / 60% 60% 0 0; transform: translateY(102%); transition: transform 520ms var(--ease-out), border-radius 520ms var(--ease-out); }
+.hv-a:hover:not(:disabled)::before { transform: none; border-radius: 0; }
+.hv-a:hover:not(:disabled), .hv-c:hover:not(:disabled) { background-color: var(--btn-2); transition: color var(--dur-long) var(--ease-out), background-color 120ms linear 400ms, transform var(--dur-micro) var(--ease-out); }
+.hv-a:hover:not(:disabled) { color: var(--btn-2-fg); }
+.hv-a:hover:not(:disabled) .ico { transform: translateX(4px); }
+
+/* B · Rollen: the label rolls up, the same words come in from below in the next colour */
+.hv-b { transition: background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.hv-b .roll { display: block; overflow: hidden; height: 1.1em; line-height: 1.1; }
+.hv-b .roll > span { display: block; transition: transform 460ms var(--ease-out); }
+.hv-b .roll > span::after { content: attr(data-t); display: block; }
+.hv-b:hover:not(:disabled) { background: var(--btn-2); color: var(--btn-2-fg); }
+.hv-b:hover:not(:disabled) .roll > span { transform: translateY(-50%); }
+.hv-b:hover:not(:disabled) .ico { transform: rotate(-12deg) scale(1.1); }
+
+/* C · Pootje: a round chip with a paw sits in the button; on hover it grows over the whole button and the paw turns into an arrow */
+.hv-c { padding-right: calc(var(--h) + 6px); padding-left: 24px; }
+.hv-c::before { content: ""; position: absolute; z-index: -1; top: 5px; right: 5px; bottom: 5px; width: calc(var(--h) - 10px); border-radius: var(--radius-pill); background: var(--btn-2); transition: width 520ms var(--ease-out), top 520ms var(--ease-out), right 520ms var(--ease-out), bottom 520ms var(--ease-out); }
+.hv-c .chip { position: absolute; right: 5px; top: 5px; width: calc(var(--h) - 10px); height: calc(var(--h) - 10px); display: grid; place-items: center; color: var(--btn-2-fg); }
+.hv-c .chip .ico { grid-area: 1 / 1; transition: transform 420ms var(--ease-out), opacity 260ms var(--ease-out); }
+.hv-c .chip .ico:last-child { opacity: 0; transform: translateX(-10px); }
+.hv-c:hover:not(:disabled)::before { top: 0; right: 0; bottom: 0; width: 100%; }
+.hv-c:hover:not(:disabled) { color: var(--btn-2-fg); }
+.hv-c:hover:not(:disabled) .chip .ico:first-child { opacity: 0; transform: translateX(10px) rotate(30deg); }
+.hv-c:hover:not(:disabled) .chip .ico:last-child { opacity: 1; transform: none; }
+
+/* ============ TEXT LINK: the second weight. one style, everywhere ============ */
+.c-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 3px; color: inherit; font-weight: 700; text-decoration: none; background: linear-gradient(var(--line), var(--line)) no-repeat right bottom / 100% 2px; border-radius: 2px; }
+.c-link .ico { width: 16px; height: 16px; }
+.c-link:hover { animation: wipe 640ms var(--ease-in-out) both; }
+.c-link:hover .ico { transform: translateX(4px); }
+.c-link:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+@keyframes wipe { 0% { background-size: 100% 2px; background-position: right bottom; } 45% { background-size: 0 2px; background-position: right bottom; } 46% { background-size: 0 2px; background-position: left bottom; } 100% { background-size: 100% 2px; background-position: left bottom; } }
+.c-link--big { font: 400 var(--text-2xl)/1.1 var(--font-display); gap: 12px; padding-bottom: 4px; background-size: 100% 3px; }
+.c-link--big .ico { width: 22px; height: 22px; }
+
+/* ============ NAV HOVER ============ */
+.mock-nav { display: flex; align-items: center; gap: var(--space-lg); height: 76px; padding: 0 var(--space-lg); border-radius: var(--radius-card); }
+.mock-nav .logo { width: 44px; height: 44px; border-radius: 50%; background: var(--color-field); flex-shrink: 0; }
+.mock-nav ul { position: relative; display: flex; gap: 4px; margin: 0 auto; padding: 0; list-style: none; }
+.mock-nav ul a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; color: inherit; text-decoration: none; white-space: nowrap; border-radius: var(--radius-pill); }
+.mock-nav ul a:focus-visible { outline: 3px solid var(--ring); outline-offset: 0; }
+.mock-nav + .mock-nav { margin-top: var(--space-md); }
+@media (max-width: 60rem) { .mock-nav { overflow-x: auto; } .mock-nav .c-btn { display: none; } }
+
+/* N-A · Glijder: one pill glides from link to link and goes home to the current page when you leave */
+.nv-a .glide { position: absolute; z-index: 0; top: 0; left: 0; height: 44px; width: 0; border-radius: var(--radius-pill); background: var(--btn-bg); transition: transform 420ms var(--ease-out), width 420ms var(--ease-out); }
+.nv-a ul a { transition: color 300ms var(--ease-out); }
+.nv-a ul a.on { color: var(--btn-fg); }
+
+/* N-B · Pootafdruk: a paw is stamped under the word, the current page keeps its paw */
+.nv-b ul a::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 16px; height: 16px; margin-left: -8px; background: var(--line); -webkit-mask: var(--paw) center / contain no-repeat; mask: var(--paw) center / contain no-repeat; transform: scale(0) rotate(-40deg); transition: transform 380ms cubic-bezier(.34,1.56,.64,1); }
+.nv-b ul a:hover::after, .nv-b ul a[aria-current]::after { transform: scale(1) rotate(-12deg); }
+.nv-b ul a:hover { color: var(--line); }
+
+/* N-C · Rollen: the word rolls up, the same word arrives from below in honey */
+.nv-c ul a .roll { display: block; overflow: hidden; height: 1.3em; line-height: 1.3; }
+.nv-c ul a .roll > span { display: block; transition: transform 420ms var(--ease-out); }
+.nv-c ul a .roll > span::after { content: attr(data-t); display: block; color: var(--line); }
+.nv-c ul a:hover .roll > span { transform: translateY(-50%); }
+.nv-c ul a[aria-current] { color: var(--line); }
+
+:root { --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='5' cy='10' rx='2.3' ry='3'/%3E%3Cellipse cx='9.4' cy='5.2' rx='2.3' ry='3.1'/%3E%3Cellipse cx='14.6' cy='5.2' rx='2.3' ry='3.1'/%3E%3Cellipse cx='19' cy='10' rx='2.3' ry='3'/%3E%3Cpath d='M12 11c-3.3 0-6.5 4.2-6.5 7 0 2 1.6 3 3.3 3 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.7 0 3.3-1 3.3-3 0-2.8-3.2-7-6.5-7z'/%3E%3C/svg%3E"); }
+
+/* ============ SWITCH (tabs + radio): one track, one sliding pill ============ */
+.c-switch { position: relative; display: inline-flex; padding: 5px; border-radius: var(--radius-pill); background: var(--chip); }
+.c-switch .knob { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: var(--radius-pill); background: var(--btn-bg); transition: transform 460ms var(--ease-out), width 460ms var(--ease-out); }
+.c-switch button, .c-switch label { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--chip-fg); font: 700 var(--text-md)/1 var(--font-body); white-space: nowrap; cursor: pointer; transition: color 300ms var(--ease-out); }
+.c-switch button:not([aria-selected="true"]):hover, .c-switch input:not(:checked) + label:hover { color: color-mix(in oklch, var(--chip-fg) 70%, transparent); }
+.c-switch button[aria-selected="true"], .c-switch input:checked + label { color: var(--btn-fg); }
+.c-switch button:focus-visible, .c-switch input:focus-visible + label { outline: 3px solid var(--ring); outline-offset: 2px; }
+.c-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.c-switch:not(.ready) [aria-selected="true"], .c-switch:not(.ready) input:checked + label { background: var(--btn-bg); }
+.sw-panel { margin-top: var(--space-lg); }
+.sw-panel b { font: 400 clamp(3rem, 5vw, 4.5rem)/0.9 var(--font-display); }
+.sw-panel span { color: var(--color-muted); margin-left: var(--space-sm); }
+
+/* ============ CAROUSEL ============ */
+.c-rail { position: relative; }
+.c-rail__track { --h: clamp(300px, 48vh, 520px); display: flex; gap: 6px; margin: 0; padding: 0 var(--gutter); list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.c-rail__track::-webkit-scrollbar { display: none; }
+.c-rail__track.drag { cursor: grabbing; scroll-snap-type: none; }
+.c-rail__track li { flex: 0 0 auto; scroll-snap-align: start; }
+.c-rail__track img { height: var(--h); width: auto; max-width: none; border-radius: 6px; pointer-events: none; }
+.c-rail__track:focus-visible { outline: 3px solid var(--ring); outline-offset: -3px; }
+.c-rail__bar { display: flex; align-items: center; gap: var(--space-lg); margin-top: var(--space-lg); }
+.c-rail__prog { flex: 1; height: 3px; border-radius: 3px; background: color-mix(in oklch, currentColor 18%, transparent); overflow: hidden; }
+.c-rail__prog i { display: block; height: 100%; width: 100%; background: currentColor; transform-origin: left; transform: scaleX(0.1); transition: transform 200ms linear; }
+.c-rail__count { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 4.5ch; text-align: right; }
+.c-rail__btns { display: flex; gap: 8px; }
+
+/* round icon button (carousel, also reused for the FAQ toggle) */
+.c-round { --s: 56px; position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; width: var(--s); height: var(--s); border: 0; border-radius: 50%; background: var(--btn-bg); color: var(--btn-fg); cursor: pointer; transition: color var(--dur-long) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-short); }
+.c-round::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: var(--btn-2); transform: scale(0); transition: transform 420ms var(--ease-out); }
+.c-round:hover:not(:disabled)::before { transform: scale(1); }
+.c-round:hover:not(:disabled) { color: var(--btn-2-fg); }
+.c-round:active:not(:disabled) { transform: scale(0.92); }
+.c-round:disabled { opacity: 0.3; cursor: default; }
+.c-round:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.c-round .ico { width: 22px; height: 22px; }
+
+/* ============ small things ============ */
+.c-faq { max-width: 640px; }
+.c-faq details { border-top: 1px solid var(--color-rule); }
+.c-faq details:last-child { border-bottom: 1px solid var(--color-rule); }
+.c-faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); min-height: 80px; font-size: var(--text-lead); font-weight: 700; cursor: pointer; list-style: none; }
+.c-faq summary::-webkit-details-marker { display: none; }
+.c-faq summary .c-round { --s: 40px; flex-shrink: 0; }
+.c-faq summary .c-round .ico { width: 18px; height: 18px; transition: transform 420ms var(--ease-out); }
+.c-faq details[open] summary .c-round .ico { transform: rotate(45deg); }
+.c-faq summary:hover .c-round::before { transform: scale(1); }
+.c-faq summary:hover .c-round { color: var(--btn-2-fg); }
+.c-faq summary:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+.c-faq .a { padding-bottom: var(--space-lg); color: var(--color-muted); }
+
+.c-menu { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px 0 16px; border: 0; border-radius: var(--radius-pill); background: var(--chip); color: var(--chip-fg); font: 700 var(--text-md)/1 var(--font-body); cursor: pointer; }
+.c-menu i { position: relative; width: 18px; height: 10px; }
+.c-menu i::before, .c-menu i::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform 380ms var(--ease-out), top 380ms var(--ease-out); }
+.c-menu i::before { top: 0; } .c-menu i::after { top: 8px; }
+.c-menu[aria-expanded="true"] i::before { top: 4px; transform: rotate(45deg); }
+.c-menu[aria-expanded="true"] i::after { top: 4px; transform: rotate(-45deg); }
+.c-menu:hover i::after { transform: scaleX(0.6); transform-origin: left; }
+.c-menu[aria-expanded="true"]:hover i::after { transform: rotate(-45deg); }
+.c-menu:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+
+@media (prefers-reduced-motion: reduce) { .c-link:hover { animation: none; } }
+</style>
+</head>
+<body class="s-paper">
+
+<header class="lab-head">
+  <div class="container">
+    <h1>Componenten: wat er nu staat en een voorstel</h1>
+    <p>Testpagina, staat niet in het menu. Ga met je muis over alles, klik, en tab er met het toetsenbord doorheen. Kies per onderdeel een letter (bv. “knop C, nav A”). Daarna zet ik de keuze door op de hele site.</p>
+  </div>
+</header>
+
+<!-- ================= inventory ================= -->
+<section class="lab-sec">
+  <div class="container">
+    <h2>1. Wat er nu op de site staat</h2>
+    <p class="intro">15 verschillende klikbare dingen, met 7 soorten knoppen en 4 soorten hover. Ze delen geen vorm en geen beweging.</p>
+    <table class="inv">
+      <thead><tr><th>#</th><th>Component</th><th>Waar</th><th>Probleem</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Honingknop <code>.btn</code></td><td>Paginakoppen, slotbalken, formulier</td><td>Hover is honing → iets lichtere honing, bijna onzichtbaar</td></tr>
+        <tr><td>2</td><td>Donkere knop met honingrand</td><td>Home: menubalk + hero</td><td class="bad">De rand van <code>.btn</code> blijft honing terwijl de vulling donker wordt: dat is de knop met de rand bovenaan</td></tr>
+        <tr><td>3</td><td>Kleine knop <code>.btn--small</code></td><td>Menubalk</td><td>Zelfde als 1, andere maat, andere kleur per pagina</td></tr>
+        <tr><td>4</td><td>Onderstreepte link <code>.link</code></td><td>“Alle tarieven”, “Bekijk de speelweide”…</td><td>Ziet eruit als gewone tekst, oranje lijn wordt bij hover zwart: amper verschil</td></tr>
+        <tr><td>5</td><td>Groot telefoonnummer <code>.tel</code></td><td>Slotbalken, FAQ</td><td>Eigen hover (gewone onderlijn), past bij niets</td></tr>
+        <tr><td>6</td><td>Telefoon in menubalk</td><td>Menubalk</td><td>Weer een andere hover</td></tr>
+        <tr><td>7</td><td>Menulinks</td><td>Menubalk</td><td>Hover = vlak achtergrondje, “overlay button”</td></tr>
+        <tr><td>8</td><td>Tabs Vakantie / Dagverblijf</td><td>Home</td><td class="bad">Omrande pillen, een 3e knopstijl; hover = vlak grijs</td></tr>
+        <tr><td>9</td><td>Keuzepillen in formulier <code>.seg</code></td><td>Contact</td><td>Doen hetzelfde als 8 maar zien er anders uit</td></tr>
+        <tr><td>10</td><td>Menuknop (mobiel)</td><td>Menubalk</td><td>Omrande pil, nog een stijl</td></tr>
+        <tr><td>11</td><td>Speelweide-sticker</td><td>Home hero</td><td>Prima, draait recht bij hover. Blijft.</td></tr>
+        <tr><td>12</td><td>FAQ-plusje</td><td>Tarieven</td><td>Hover zit op de tekst, niet op het rondje</td></tr>
+        <tr><td>13</td><td>Fotostrook <code>.rail</code></td><td>Home + Speelweide</td><td class="bad">Scrollt niet met een gewone muis: geen pijlen, niet slepen, en op home maar 6 foto’s (±600px te scrollen)</td></tr>
+        <tr><td>14</td><td>Footerlinks + juridische links</td><td>Footer</td><td>Gewone onderlijn bij hover, nog een stijl</td></tr>
+        <tr><td>15</td><td>Grote menulinks (mobiel)</td><td>Menu-scherm</td><td>Geen hover of druk-feedback</td></tr>
+      </tbody>
+    </table>
+    <div class="rules">
+      <div><b>Twee gewichten</b>Een knop (gevuld, nooit een rand) en een tekstlink met pijl. Meer niet.</div>
+      <div><b>Eén beweging</b>Hover = de volgende merkkleur schuift erin. Op elke kleurvlak dezelfde regel.</div>
+      <div><b>Vlak bepaalt kleur</b>Licht → donkere knop. Donker → honing. Honing → donker. Automatisch.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= buttons ================= -->
+<section class="lab-sec">
+  <div class="container">
+    <h2>2. Knop</h2>
+    <p class="intro">Eén vorm, geen rand. Drie voorstellen voor de hover. Elke rij staat op de vier kleurvlakken van de site, zodat je ziet dat het overal klopt.</p>
+
+    <div class="opt-row">
+      <h3><span class="opt">A</span>Vullen</h3>
+      <p>De volgende merkkleur stijgt als water van onder in de knop, het pijltje stapt vooruit. Rustig, warm.</p>
+      <div class="surfaces">
+        <div class="s-paper"><small>Wit</small><a class="c-btn hv-a" href="#">Verblijf aanvragen <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="c-btn c-btn--s hv-a" type="button">Klein <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="s-lilac"><small>Lila</small><a class="c-btn hv-a" href="#">Verblijf aanvragen <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="c-btn hv-a" type="button" disabled>Uitgeschakeld</button></div>
+        <div class="s-honey"><small>Honing</small><a class="c-btn hv-a" href="#">Verblijf aanvragen <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="c-btn hv-a busy-demo" type="button">Versturen <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="s-night"><small>Aubergine</small><a class="c-btn hv-a" href="#">Verblijf aanvragen <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="c-btn c-btn--s hv-a" type="button">Klein <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </div>
+
+    <div class="opt-row">
+      <h3><span class="opt">B</span>Rollen</h3>
+      <p>De woorden rollen omhoog en komen van onder terug, de knop kleurt mee. Kwiek en speels.</p>
+      <div class="surfaces">
+        <div class="s-paper"><small>Wit</small><a class="c-btn hv-b" href="#"><span class="roll"><span data-t="Verblijf aanvragen">Verblijf aanvragen</span></span><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg></a></div>
+        <div class="s-lilac"><small>Lila</small><a class="c-btn hv-b" href="#"><span class="roll"><span data-t="Verblijf aanvragen">Verblijf aanvragen</span></span><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg></a></div>
+        <div class="s-honey"><small>Honing</small><a class="c-btn hv-b" href="#"><span class="roll"><span data-t="Verblijf aanvragen">Verblijf aanvragen</span></span><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg></a></div>
+        <div class="s-night"><small>Aubergine</small><a class="c-btn hv-b" href="#"><span class="roll"><span data-t="Verblijf aanvragen">Verblijf aanvragen</span></span><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg></a></div>
+      </div>
+    </div>
+
+    <div class="opt-row">
+      <h3><span class="opt">C</span>Pootje</h3>
+      <p>Rechts in de knop zit een rondje met een pootafdruk. Bij hover groeit het over de hele knop en wordt het pootje een pijl. Het meest eigen aan Chello’s.</p>
+      <div class="surfaces">
+        <div class="s-paper"><small>Wit</small><a class="c-btn hv-c" href="#">Verblijf aanvragen<span class="chip"><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><button class="c-btn c-btn--s hv-c" type="button">Klein<span class="chip"><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+        <div class="s-lilac"><small>Lila</small><a class="c-btn hv-c" href="#">Verblijf aanvragen<span class="chip"><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+        <div class="s-honey"><small>Honing</small><a class="c-btn hv-c" href="#">Verblijf aanvragen<span class="chip"><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+        <div class="s-night"><small>Aubergine</small><a class="c-btn hv-c" href="#">Verblijf aanvragen<span class="chip"><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><button class="c-btn c-btn--s hv-c" type="button">Klein<span class="chip"><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= link ================= -->
+<section class="lab-sec">
+  <div class="container">
+    <h2>3. Tekstlink, het tweede gewicht</h2>
+    <p class="intro">Vervangt <i>alle</i> onderstreepte links, het grote telefoonnummer en de footerlinks. De lijn veegt weg naar rechts en tekent zich opnieuw vanaf links, het pijltje stapt mee. Staat altijd naast of onder een knop, nooit als tweede knop.</p>
+    <div class="surfaces">
+      <div class="s-paper"><small>Wit</small><a class="c-link" href="#">Alle tarieven <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="c-link c-link--big" href="#">0491 43 40 44</a></div>
+      <div class="s-lilac"><small>Lila</small><a class="c-link" href="#">Maak kennis met de roedel <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="s-honey"><small>Honing</small><a class="c-link" href="#">Bekijk de speelweide <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="s-night"><small>Aubergine</small><a class="c-link" href="#">Lees het artikel <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="c-link c-link--big" href="#">0491 43 40 44</a></div>
+    </div>
+    <div class="opt-row">
+      <h3>Zo staan ze samen</h3>
+      <div class="surfaces" style="grid-template-columns: 1fr 1fr">
+        <div class="s-night"><div class="demo-row"><a class="c-btn hv-c" href="#">Verblijf aanvragen<span class="chip"><svg class="ico ico--paw" viewBox="0 0 24 24"><use href="#paw"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="c-link" href="#">Of bel 0491 43 40 44</a></div></div>
+        <div class="s-lilac"><div class="demo-row"><a class="c-btn hv-a" href="#">Reserveer een uur <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="c-link" href="#">Bekijk de speelweide <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= nav ================= -->
+<section class="lab-sec">
+  <div class="container">
+    <h2>4. Menubalk</h2>
+    <p class="intro">Drie hovers voor de menulinks. “Over ons” is de huidige pagina. Beweeg langzaam en snel over de links.</p>
+
+    <div class="opt-row">
+      <h3><span class="opt">A</span>Glijder</h3>
+      <p>Eén pil glijdt mee van link naar link en keert terug naar de pagina waar je bent als je weggaat. Voelt als één object, niet als vijf losse knoppen.</p>
+      <nav class="mock-nav nv-a s-night" aria-label="Voorbeeld A"><span class="logo"></span><ul data-glide><li><a href="#">Hondenhotel</a></li><li><a href="#">Speelweide</a></li><li><a href="#" aria-current="page">Over ons</a></li><li><a href="#">Tarieven</a></li><li><a href="#">Contact</a></li><li class="glide" aria-hidden="true"></li></ul><a class="c-btn c-btn--s hv-a" href="#">Verblijf aanvragen</a></nav>
+      <nav class="mock-nav nv-a s-honey" aria-label="Voorbeeld A op honing"><span class="logo" style="background: var(--color-ink)"></span><ul data-glide><li><a href="#">Hondenhotel</a></li><li><a href="#">Speelweide</a></li><li><a href="#" aria-current="page">Over ons</a></li><li><a href="#">Tarieven</a></li><li><a href="#">Contact</a></li><li class="glide" aria-hidden="true"></li></ul><a class="c-btn c-btn--s hv-a" href="#">Verblijf aanvragen</a></nav>
+    </div>
+
+    <div class="opt-row">
+      <h3><span class="opt">B</span>Pootafdruk</h3>
+      <p>Onder het woord springt een pootafdruk tevoorschijn. De pagina waar je bent houdt zijn pootje. Het origineelst, en het past bij het logo.</p>
+      <nav class="mock-nav nv-b s-night" aria-label="Voorbeeld B"><span class="logo"></span><ul><li><a href="#">Hondenhotel</a></li><li><a href="#">Speelweide</a></li><li><a href="#" aria-current="page">Over ons</a></li><li><a href="#">Tarieven</a></li><li><a href="#">Contact</a></li></ul><a class="c-btn c-btn--s hv-a" href="#">Verblijf aanvragen</a></nav>
+      <nav class="mock-nav nv-b s-honey" aria-label="Voorbeeld B op honing"><span class="logo" style="background: var(--color-ink)"></span><ul><li><a href="#">Hondenhotel</a></li><li><a href="#">Speelweide</a></li><li><a href="#" aria-current="page">Over ons</a></li><li><a href="#">Tarieven</a></li><li><a href="#">Contact</a></li></ul><a class="c-btn c-btn--s hv-a" href="#">Verblijf aanvragen</a></nav>
+    </div>
+
+    <div class="opt-row">
+      <h3><span class="opt">C</span>Rollen</h3>
+      <p>Het woord rolt omhoog en komt in honing terug. Past bij knop B.</p>
+      <nav class="mock-nav nv-c s-night" aria-label="Voorbeeld C"><span class="logo"></span><ul><li><a href="#"><span class="roll"><span data-t="Hondenhotel">Hondenhotel</span></span></a></li><li><a href="#"><span class="roll"><span data-t="Speelweide">Speelweide</span></span></a></li><li><a href="#" aria-current="page"><span class="roll"><span data-t="Over ons">Over ons</span></span></a></li><li><a href="#"><span class="roll"><span data-t="Tarieven">Tarieven</span></span></a></li><li><a href="#"><span class="roll"><span data-t="Contact">Contact</span></span></a></li></ul><a class="c-btn c-btn--s hv-b" href="#"><span class="roll"><span data-t="Verblijf aanvragen">Verblijf aanvragen</span></span></a></nav>
+    </div>
+  </div>
+</section>
+
+<!-- ================= switch ================= -->
+<section class="lab-sec">
+  <div class="container">
+    <h2>5. Keuzeschakelaar</h2>
+    <p class="intro">De tabs Vakantie / Dagverblijf en de keuzes in het formulier worden hetzelfde ding: één spoor met een pil die naar je keuze schuift. Geen randen meer. Werkt ook met pijltjestoetsen.</p>
+    <div class="surfaces" style="grid-template-columns: 1fr 1fr">
+      <div class="s-lilac">
+        <small>Tabs op home</small>
+        <div class="c-switch" role="tablist" aria-label="Kies een verblijf" data-switch="tabs">
+          <span class="knob" aria-hidden="true"></span>
+          <button type="button" role="tab" id="t-vak" aria-controls="p-vak" aria-selected="true">Vakantieverblijf</button>
+          <button type="button" role="tab" id="t-dag" aria-controls="p-dag" aria-selected="false" tabindex="-1">Dagverblijf</button>
+        </div>
+        <div class="sw-panel" id="p-vak" role="tabpanel" aria-labelledby="t-vak"><b>€35</b><span>per dag, per hond</span></div>
+        <div class="sw-panel" id="p-dag" role="tabpanel" aria-labelledby="t-dag" hidden><b>€25</b><span>per dag, per hond</span></div>
+      </div>
+      <div class="s-paper">
+        <small>Formulier</small>
+        <div class="c-switch" role="radiogroup" aria-label="Met of zonder overnachting" data-switch="radio">
+          <span class="knob" aria-hidden="true"></span>
+          <input type="radio" name="ov" id="ov1" checked><label for="ov1">Met overnachting</label>
+          <input type="radio" name="ov" id="ov2"><label for="ov2">Zonder, dagopvang</label>
+        </div>
+        <div class="c-switch" role="radiogroup" aria-label="Hoeveel honden" data-switch="radio">
+          <span class="knob" aria-hidden="true"></span>
+          <input type="radio" name="n" id="n1" checked><label for="n1">1 hond</label>
+          <input type="radio" name="n" id="n2"><label for="n2">Meerdere</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= carousel ================= -->
+<section class="lab-sec s-honey" style="border-top: 0">
+  <div class="container">
+    <h2>6. Fotocarousel (de fix)</h2>
+    <p class="intro" style="color: var(--color-ink-2)">Nu: alleen te scrollen met een trackpad, en maar 6 foto’s. Voorstel: alle 14 foto’s, pijlknoppen, slepen met de muis, een voortgangslijn en een teller. Pijltjestoetsen werken als de strook focus heeft.</p>
+  </div>
+  <div class="c-rail" data-rail>
+    <ul class="c-rail__track" tabindex="0" aria-label="Foto’s van de speelweide">
+      <li><img src="img/speelweide/speelweide-sfeer-01.webp" width="600" height="800" alt="Honden bij de hindernissen" draggable="false"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-07.webp" width="600" height="800" alt="Een hond zwemt met een gele bal" draggable="false"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-03.webp" width="600" height="800" alt="De loopbruggen naast de vijver" draggable="false"></li>
+      <li><img src="img/speelweide/speelweide-overzicht.webp" width="1024" height="768" alt="Vijf honden samen op de weide" draggable="false" loading="lazy"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-06.webp" width="600" height="800" alt="Twee honden aan de rand van de vijver" draggable="false" loading="lazy"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-12.webp" width="600" height="600" alt="Een hond in de schommel vol ballen" draggable="false" loading="lazy"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-08.webp" width="600" height="800" alt="Een border collie in het speelhuisje" draggable="false" loading="lazy"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-05.webp" width="600" height="450" alt="Newfoundlanders in de zwemvijver" draggable="false" loading="lazy"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-04.webp" width="600" height="1067" alt="Een bal tussen het hoge gras" draggable="false" loading="lazy"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-11.webp" width="600" height="800" alt="Een hond ligt op de loopbrug" draggable="false" loading="lazy"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-02.webp" width="600" height="450" alt="Twee Newfoundlanders bij het voetbaldoel" draggable="false" loading="lazy"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-09.webp" width="600" height="800" alt="Een golden retriever rolt in het gras" draggable="false" loading="lazy"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-10.webp" width="600" height="800" alt="Een zwarte Newfoundlander op het gras" draggable="false" loading="lazy"></li>
+      <li><img src="img/speelweide/speelweide-sfeer-13.webp" width="600" height="800" alt="De weide met zijn obstakels" draggable="false" loading="lazy"></li>
+    </ul>
+    <div class="container c-rail__bar">
+      <div class="c-rail__prog" aria-hidden="true"><i></i></div>
+      <span class="c-rail__count" aria-live="polite">1 / 14</span>
+      <div class="c-rail__btns">
+        <button class="c-round" type="button" data-dir="-1" aria-label="Vorige foto’s"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="c-round" type="button" data-dir="1" aria-label="Volgende foto’s"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= small ================= -->
+<section class="lab-sec">
+  <div class="container">
+    <h2>7. Kleine dingen</h2>
+    <p class="intro">Dezelfde ronde knop als de carouselpijlen wordt het FAQ-plusje: de hover zit nu op het rondje, het kruisje draait open. De menuknop op mobiel verliest zijn rand en krijgt twee streepjes die een kruis worden.</p>
+    <div class="surfaces" style="grid-template-columns: 2fr 1fr">
+      <div class="s-lilac">
+        <small>FAQ</small>
+        <div class="c-faq" style="width: 100%">
+          <details><summary>Kunnen jullie mijn hond ophalen? <span class="c-round" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Ja, tegen een meerprijs die we samen afspreken.</p></div></details>
+          <details><summary>Is elke hond welkom? <span class="c-round" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p>Elk ras, van pup tot senior, als hij zindelijk en sociaal is.</p></div></details>
+        </div>
+      </div>
+      <div class="s-night">
+        <small>Menuknop mobiel</small>
+        <button class="c-menu" type="button" aria-expanded="false" data-menu-demo><i aria-hidden="true"></i><span>Menu</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="paw" viewBox="0 0 24 24"><ellipse cx="5" cy="10" rx="2.3" ry="3"/><ellipse cx="9.4" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="14.6" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="19" cy="10" rx="2.3" ry="3"/><path d="M12 11c-3.3 0-6.5 4.2-6.5 7 0 2 1.6 3 3.3 3 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.7 0 3.3-1 3.3-3 0-2.8-3.2-7-6.5-7z"/></symbol></svg>
+
+<script>
+(() => {
+  // demo links go nowhere
+  document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+
+  // busy demo: click "Versturen" to see the busy state
+  document.querySelectorAll('.busy-demo').forEach((b) => b.addEventListener('click', () => {
+    b.setAttribute('aria-busy', 'true'); b.disabled = true;
+    setTimeout(() => { b.removeAttribute('aria-busy'); b.disabled = false; }, 1800);
+  }));
+
+  // nav A: one pill that follows the hovered link, and goes back to the current page
+  document.querySelectorAll('[data-glide]').forEach((ul) => {
+    const pill = ul.querySelector('.glide');
+    const links = [...ul.querySelectorAll('a')];
+    const home = ul.querySelector('[aria-current]');
+    const to = (a, instant) => {
+      if (instant) pill.style.transition = 'none';
+      pill.style.width = a.offsetWidth + 'px';
+      pill.style.transform = `translateX(${a.offsetLeft}px)`;
+      links.forEach((l) => l.classList.toggle('on', l === a));
+      if (instant) requestAnimationFrame(() => { pill.style.transition = ''; });
+    };
+    links.forEach((a) => { a.addEventListener('mouseenter', () => to(a)); a.addEventListener('focus', () => to(a)); });
+    ul.addEventListener('mouseleave', () => to(home));
+    ul.addEventListener('focusout', (e) => { if (!ul.contains(e.relatedTarget)) to(home); });
+    document.fonts.ready.then(() => to(home, true));
+    addEventListener('resize', () => to(home, true));
+  });
+
+  // switch: one sliding knob for tabs and radio groups
+  document.querySelectorAll('[data-switch]').forEach((root) => {
+    const knob = root.querySelector('.knob');
+    const radio = root.dataset.switch === 'radio';
+    const items = radio ? [...root.querySelectorAll('input')] : [...root.querySelectorAll('[role="tab"]')];
+    const target = (it) => radio ? it.nextElementSibling : it;
+    const place = (el) => { knob.style.width = el.offsetWidth + 'px'; knob.style.transform = `translateX(${el.offsetLeft}px)`; };
+    const current = () => radio ? items.find((i) => i.checked) : items.find((t) => t.getAttribute('aria-selected') === 'true');
+    const show = (tab, focus) => {
+      items.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+      place(tab);
+    };
+    if (radio) items.forEach((i) => i.addEventListener('change', () => place(target(i))));
+    else items.forEach((t, n) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show(items[(n + d + items.length) % items.length], true); }
+      });
+    });
+    document.fonts.ready.then(() => {
+      knob.style.transition = 'none'; place(target(current()));
+      root.classList.add('ready');
+      requestAnimationFrame(() => { knob.style.transition = ''; });
+    });
+    addEventListener('resize', () => place(target(current())));
+  });
+
+  // carousel: arrows, drag with the mouse, keyboard, progress + counter
+  document.querySelectorAll('[data-rail]').forEach((root) => {
+    const track = root.querySelector('.c-rail__track');
+    const items = [...track.children];
+    const prev = root.querySelector('[data-dir="-1"]'), next = root.querySelector('[data-dir="1"]');
+    const bar = root.querySelector('.c-rail__prog i'), count = root.querySelector('.c-rail__count');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const max = () => track.scrollWidth - track.clientWidth;
+    const pad = () => parseFloat(getComputedStyle(track).paddingLeft);
+    const first = () => { const x = track.scrollLeft + pad() + 2; let i = items.findIndex((li) => li.offsetLeft + li.offsetWidth > x); return Math.max(0, i); };
+    const update = () => {
+      const m = max(), x = track.scrollLeft;
+      prev.disabled = x <= 2; next.disabled = x >= m - 2;
+      bar.style.transform = `scaleX(${m > 0 ? Math.max(0.06, (x + track.clientWidth) / track.scrollWidth) : 1})`;
+      const last = x >= m - 2;
+      count.textContent = `${last ? items.length : first() + 1} / ${items.length}`;
+    };
+    const go = (dir) => {
+      // move by about one screen, landing on a photo edge
+      const i = first(), w = track.clientWidth * 0.8;
+      let j = i, run = 0;
+      if (dir > 0) { while (j < items.length - 1 && run + items[j].offsetWidth < w) { run += items[j].offsetWidth; j++; } j = Math.max(j, i + 1); }
+      else { while (j > 0 && run + items[j - 1].offsetWidth < w) { j--; run += items[j].offsetWidth; } j = Math.min(j, i - 1); }
+      j = Math.max(0, Math.min(items.length - 1, j));
+      track.scrollTo({ left: items[j].offsetLeft - pad(), behavior: still ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    addEventListener('resize', update);
+    // drag with a mouse (touch already scrolls natively)
+    let down = false, sx = 0, sl = 0, moved = 0;
+    track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; track.setPointerCapture(e.pointerId); track.classList.add('drag'); });
+    track.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); track.scrollLeft = sl - dx; });
+    const end = () => {
+      if (!down) return; down = false; track.classList.remove('drag');
+      // settle on the nearest photo
+      const x = track.scrollLeft + pad();
+      const near = items.reduce((a, li) => Math.abs(li.offsetLeft - x) < Math.abs(a.offsetLeft - x) ? li : a, items[0]);
+      track.scrollTo({ left: Math.min(max(), near.offsetLeft - pad()), behavior: still ? 'auto' : 'smooth' });
+    };
+    track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+    track.addEventListener('click', (e) => { if (moved > 5) { e.preventDefault(); e.stopPropagation(); } }, true);
+    update();
+    track.querySelectorAll('img').forEach((img) => img.addEventListener('load', update));
+  });
+
+  // mobile menu demo
+  document.querySelectorAll('[data-menu-demo]').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    b.querySelector('span').textContent = open ? 'Sluiten' : 'Menu';
+  }));
+})();
+</script>
+</body>
+</html>
