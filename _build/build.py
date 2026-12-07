@@ -41,12 +41,12 @@ def nav(current):
 <header class="nav">
   <div class="container nav__in">
     <a class="nav__logo" href="index.html" aria-label="Chello’s Hondenparadijs, naar de startpagina"><img src="img/chellos-logo.png" width="140" height="140" alt=""></a>
-    <nav aria-label="Hoofdmenu"><ul class="nav__links">{links}</ul></nav>
+    <nav aria-label="Hoofdmenu"><ul class="nav__links">{links}<li class="nav__glide" aria-hidden="true"></li></ul></nav>
     <div class="nav__end">
       <a class="nav__tel" href="{TEL_HREF}">{TEL}</a>
       <a class="btn btn--small" href="contact.html#aanvraag">Verblijf aanvragen</a>
     </div>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet"><i aria-hidden="true"></i><span>Menu</span></button>
   </div>
 </header>
 <div class="sheet" id="sheet" hidden>
@@ -76,6 +76,57 @@ FOOT = f'''<footer class="foot field">
 </footer>'''
 
 
+ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+ARROW_L = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+PAW = ('<svg class="ico ico--paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="5" cy="10" rx="2.3" ry="3"/>'
+       '<ellipse cx="9.4" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="14.6" cy="5.2" rx="2.3" ry="3.1"/><ellipse cx="19" cy="10" rx="2.3" ry="3"/>'
+       '<path d="M12 11c-3.3 0-6.5 4.2-6.5 7 0 2 1.6 3 3.3 3 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.7 0 3.3-1 3.3-3 0-2.8-3.2-7-6.5-7z"/></svg>')
+PLUS = '<span class="round round--s" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>'
+
+
+def components(h):
+    """Shared component markup, added at build time so the page sources stay plain."""
+    # button: a paw chip that grows over the whole button on hover and turns into an arrow
+    h = re.sub(r'(<(a|button) class="btn[^"]*"[^>]*>)(.*?)(</\2>)',
+               lambda m: f'{m[1]}{m[3]}<span class="btn__chip" aria-hidden="true">{PAW}{ARROW}</span>{m[4]}', h)
+    # text link: an arrow, except on phone links
+    h = re.sub(r'(<a class="link" href="(?!tel:)[^"]*"[^>]*>)(.*?)(</a>)', lambda m: f'{m[1]}{m[2]} {ARROW}{m[3]}', h)
+    # faq: the round toggle
+    return h.replace('</summary>', f' {PLUS}</summary>')
+
+
+# speelweide photos, shared by the home band and the speelweide page
+SW = [("sfeer-03", 600, 800, "De loopbruggen naast de vijver"), ("sfeer-07", 600, 800, "Een hond zwemt met een gele bal"),
+      ("sfeer-01", 600, 800, "Honden bij de hindernissen"), ("overzicht", 1024, 768, "Vijf honden samen op de weide"),
+      ("sfeer-12", 600, 600, "Een hond in de schommel vol ballen"), ("sfeer-06", 600, 800, "Twee honden aan de rand van de vijver"),
+      ("sfeer-08", 600, 800, "Een border collie in het speelhuisje"), ("sfeer-05", 600, 450, "Newfoundlanders in de zwemvijver"),
+      ("sfeer-04", 600, 1067, "Een bal tussen het hoge gras"), ("sfeer-11", 600, 800, "Een hond ligt op de loopbrug"),
+      ("sfeer-02", 600, 450, "Twee Newfoundlanders bij het voetbaldoel"), ("sfeer-09", 600, 800, "Een golden retriever rolt in het gras"),
+      ("sfeer-10", 600, 800, "Een zwarte Newfoundlander op het gras"), ("sfeer-13", 600, 800, "De weide met zijn obstakels")]
+SW = [(f"img/speelweide/speelweide-{n}.webp", w, h, alt) for n, w, h, alt in SW]
+LOGES = [("img/hotel/vakantieverblijf-babs.jpg", 1024, 650, "Babs ligt te rusten tussen de knuffels"),
+         ("img/speelweide/speelweide-sfeer-09.webp", 600, 800, "Een golden retriever rolt in het gras"),
+         ("img/hotel/dagverblijf-shadow.jpg", 1024, 650, "Shadow in de dagopvang, met Odette naast hem"),
+         ("img/speelweide/speelweide-sfeer-12.webp", 600, 600, "Een hond in de schommel vol ballen"),
+         ("img/hotel/honden-op-ligbed-tuin.jpg", 1100, 803, "Newfoundlanders op een ligbed in de tuin")]
+
+
+def rail(imgs, label, eager=0, small=False):
+    """Photo carousel: arrows, mouse drag, keyboard, progress line and counter (behaviour in site.js)."""
+    lis = "".join(
+        f'<li><img src="{src}" width="{w}" height="{h}" alt="{html.escape(alt)}" draggable="false"'
+        + (' fetchpriority="high"' if i == 0 and eager else '') + ('' if i < eager else ' loading="lazy"') + '></li>'
+        for i, (src, w, h, alt) in enumerate(imgs))
+    return (f'<div class="rail{" rail--s" if small else ""}" data-rail>\n'
+            f'    <ul class="rail__track" tabindex="0" aria-label="{label}">{lis}</ul>\n'
+            f'    <div class="container rail__bar">\n'
+            f'      <div class="rail__prog" aria-hidden="true"><i></i></div>\n'
+            f'      <span class="rail__count" aria-live="polite">1 / {len(imgs)}</span>\n'
+            f'      <div class="rail__btns"><button class="round" type="button" data-dir="-1" aria-label="Vorige foto’s">{ARROW_L}</button>'
+            f'<button class="round" type="button" data-dir="1" aria-label="Volgende foto’s">{ARROW}</button></div>\n'
+            f'    </div>\n  </div>')
+
+
 def page(file, title, desc, word, fit, body):
     return f'''<!DOCTYPE html>
 <html lang="nl-BE">
@@ -91,9 +142,9 @@ def page(file, title, desc, word, fit, body):
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body{' class="home"' if file == 'index.html' else ''}>
-{nav(file)}
+{components(nav(file))}
 <main id="inhoud">
-{body}
+{components(body)}
 </main>
 {FOOT}
 <script src="js/site.js" defer></script>
@@ -136,6 +187,9 @@ for file, title, desc, word, fit in PAGES:
         continue
     if word:
         body = src.read_text(encoding="utf-8").replace("{{WORD}}", hero_word(word, fit)).replace("{{TEL}}", TEL).replace("{{TEL_HREF}}", TEL_HREF).replace("{{MAIL}}", MAIL)
+        body = (body.replace("{{RAIL_SW_HOME}}", rail(SW, "Foto’s van de speelweide"))
+                    .replace("{{RAIL_SW}}", rail(SW, "Foto’s van de speelweide", eager=3))
+                    .replace("{{RAIL_LOGES}}", rail(LOGES, "Foto’s van logés", small=True)))
     else:
         md = ROOT / "content" / "pages" / ("05-privacybeleid.md" if "privacy" in file else "06-algemene-voorwaarden.md")
         h1 = "Privacybeleid" if "privacy" in file else "Algemene voorwaarden"

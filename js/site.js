@@ -7,7 +7,7 @@
     const set = (open) => {
       sheet.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Sluiten' : 'Menu';
+      btn.querySelector('span').textContent = open ? 'Sluiten' : 'Menu';
       document.body.style.overflow = open ? 'hidden' : '';
       if (open) sheet.querySelector('a')?.focus();
     };
@@ -28,14 +28,123 @@
       });
       if (focus) tab.focus();
     };
+    // hover previews the other stay (pill + content); a click keeps it, leaving without a click goes back
+    let kept = null;
+    const list = root.querySelector('[role="tablist"]');
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(t));
+      t.addEventListener('click', () => { kept = t; show(t); });
+      t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(t); });
       t.addEventListener('keydown', (e) => {
         const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+        if (d) { e.preventDefault(); kept = tabs[(i + d + tabs.length) % tabs.length]; show(kept, true); }
       });
     });
-    show(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+    list.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && kept) show(kept); });
+    kept = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+    show(kept);
+  });
+
+  // switch: a pill slides under the chosen tab or radio (tabs above, form choices on contact)
+  document.querySelectorAll('[data-switch]').forEach((root) => {
+    const knob = root.querySelector('.knob');
+    const chosen = () => root.querySelector('[aria-selected="true"]') || root.querySelector('input:checked + label');
+    const place = (instant) => {
+      const el = chosen(); if (!el || !el.offsetWidth) return;
+      if (instant) knob.style.transition = 'none';
+      knob.style.width = el.offsetWidth + 'px';
+      knob.style.transform = `translateX(${el.offsetLeft}px)`;
+      if (instant) requestAnimationFrame(() => { knob.style.transition = ''; });
+    };
+    // form choices: hovering slides the pill over to preview; a click keeps it, leaving goes back
+    const preview = (el) => {
+      knob.style.width = el.offsetWidth + 'px';
+      knob.style.transform = `translateX(${el.offsetLeft}px)`;
+      root.querySelectorAll('label').forEach((l) => l.classList.toggle('is-preview', l === el));
+    };
+    const settle = () => { root.querySelectorAll('.is-preview').forEach((l) => l.classList.remove('is-preview')); place(); };
+    root.querySelectorAll('label').forEach((el) => {
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') preview(el); });
+    });
+    root.addEventListener('pointerleave', settle);
+    new MutationObserver(() => place()).observe(root, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+    root.addEventListener('change', settle);
+    document.fonts.ready.then(() => { place(true); root.classList.add('ready'); });
+    new ResizeObserver(() => place(true)).observe(root);
+  });
+
+  // nav: one pill glides to the hovered link and goes back to the current page
+  document.querySelectorAll('.nav__links').forEach((ul) => {
+    const pill = ul.querySelector('.nav__glide');
+    const links = [...ul.querySelectorAll('a')];
+    const home = ul.querySelector('[aria-current="page"]');
+    const to = (a, instant) => {
+      if (!a || !a.offsetWidth) { pill.classList.remove('is-set'); links.forEach((l) => l.classList.remove('is-on')); return; }
+      if (instant) pill.style.transition = 'none';
+      pill.style.width = a.offsetWidth + 'px';
+      pill.style.transform = `translateX(${a.parentElement.offsetLeft}px)`;
+      pill.classList.add('is-set');
+      links.forEach((l) => l.classList.toggle('is-on', l === a));
+      if (instant) requestAnimationFrame(() => { pill.style.transition = ''; });
+    };
+    links.forEach((a) => { a.addEventListener('pointerenter', () => to(a)); a.addEventListener('focus', () => to(a)); });
+    ul.addEventListener('pointerleave', () => to(home));
+    ul.addEventListener('focusout', (e) => { if (!ul.contains(e.relatedTarget)) to(home); });
+    document.fonts.ready.then(() => to(home, true));
+    new ResizeObserver(() => to(home, true)).observe(ul);
+  });
+
+  // photo carousel: arrows, drag with the mouse, arrow keys, progress line and counter
+  document.querySelectorAll('[data-rail]').forEach((root) => {
+    const track = root.querySelector('.rail__track');
+    const items = [...track.children];
+    const prev = root.querySelector('[data-dir="-1"]'), next = root.querySelector('[data-dir="1"]');
+    const bar = root.querySelector('.rail__prog i'), count = root.querySelector('.rail__count');
+    const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const max = () => track.scrollWidth - track.clientWidth;
+    const pad = () => parseFloat(getComputedStyle(track).paddingLeft);
+    const first = () => { const x = track.scrollLeft + 2; return Math.max(0, items.findIndex((li) => li.offsetLeft - pad() + li.offsetWidth > x)); };
+    const update = () => {
+      const m = max(), x = track.scrollLeft, end = x >= m - 2;
+      prev.disabled = x <= 2; next.disabled = end;
+      bar.style.transform = `scaleX(${m > 0 ? Math.max(0.06, (x + track.clientWidth) / track.scrollWidth) : 1})`;
+      count.textContent = `${end ? items.length : first() + 1} / ${items.length}`;
+    };
+    const go = (dir) => {
+      // move about one screen, landing on the edge of a photo
+      const i = first(), w = track.clientWidth * 0.8;
+      let j = i, run = 0;
+      if (dir > 0) { while (j < items.length - 1 && run + items[j].offsetWidth < w) { run += items[j].offsetWidth; j++; } j = Math.max(j, i + 1); }
+      else { while (j > 0 && run + items[j - 1].offsetWidth < w) { j--; run += items[j].offsetWidth; } j = Math.min(j, i - 1); }
+      j = Math.max(0, Math.min(items.length - 1, j));
+      track.scrollTo({ left: items[j].offsetLeft - pad(), behavior: smooth });
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    new ResizeObserver(update).observe(track);
+    track.querySelectorAll('img').forEach((img) => img.addEventListener('load', update));
+    // drag with a mouse; touch scrolls natively
+    let down = false, sx = 0, sl = 0, moved = 0;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft;
+      track.setPointerCapture(e.pointerId); track.classList.add('is-drag');
+    });
+    track.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); track.scrollLeft = sl - dx; });
+    const end = () => {
+      if (!down) return; down = false; track.classList.remove('is-drag');
+      const x = track.scrollLeft + pad();
+      const near = items.reduce((a, li) => (Math.abs(li.offsetLeft - x) < Math.abs(a.offsetLeft - x) ? li : a), items[0]);
+      track.scrollTo({ left: Math.min(max(), near.offsetLeft - pad()), behavior: smooth });
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('click', (e) => { if (moved > 5) { e.preventDefault(); e.stopPropagation(); } }, true);
+    update();
   });
 
   // booking form: checks the fields; sends only once an endpoint is set
@@ -173,25 +282,5 @@ col+=(h(gl_FragCoord.xy+t)-.5)*.035;gl_FragColor=vec4(col,1.);}`;
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();
-  }
-
-  // flow: sections lose their own background; the page takes the colour of the section in the middle of the screen
-  const flowSecs = [...document.querySelectorAll('main > section, body > .foot')];
-  if (flowSecs.length && 'IntersectionObserver' in window) {
-    const body = document.body;
-    const base = getComputedStyle(body).backgroundColor;
-    flowSecs.forEach((s) => {
-      const c = getComputedStyle(s).backgroundColor;
-      s.dataset.flow = (c === 'transparent' || c === 'rgba(0, 0, 0, 0)') ? base : c;
-    });
-    const first = flowSecs[0];
-    body.style.transition = 'none';
-    body.style.backgroundColor = first.dataset.flow;
-    document.documentElement.classList.add('flow');
-    requestAnimationFrame(() => requestAnimationFrame(() => { body.style.transition = ''; }));
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) body.style.backgroundColor = e.target.dataset.flow; });
-    }, { rootMargin: '-48% 0px -48% 0px' });
-    flowSecs.forEach((s) => io.observe(s));
   }
 })();

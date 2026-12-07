@@ -33,7 +33,8 @@
 
 <section class="lilac" aria-label="Vakantieverblijf en dagverblijf">
   <div class="bleed stays" data-tabs>
-    <div class="stays__tabs" role="tablist" aria-label="Kies een verblijf">
+    <div class="stays__tabs" role="tablist" aria-label="Kies een verblijf" data-switch>
+      <span class="knob" aria-hidden="true"></span>
       <button type="button" role="tab" id="tab-vakantie" aria-controls="p-vakantie" aria-selected="true">Vakantieverblijf</button>
       <button type="button" role="tab" id="tab-dag" aria-controls="p-dag" aria-selected="false" tabindex="-1">Dagverblijf</button>
     </div>
@@ -81,14 +82,7 @@
       <a class="link" href="speelweide.html">Bekijk de speelweide</a>
     </div>
   </div>
-  <ul class="rail" tabindex="0" aria-label="Foto’s van de speelweide">
-    <li><img src="img/speelweide/speelweide-sfeer-01.webp" width="600" height="800" alt="Honden bij de hindernissen" loading="lazy"></li>
-    <li><img src="img/speelweide/speelweide-sfeer-07.webp" width="600" height="800" alt="Een hond zwemt met een gele bal" loading="lazy"></li>
-    <li><img src="img/speelweide/speelweide-sfeer-03.webp" width="600" height="800" alt="De loopbruggen naast de vijver" loading="lazy"></li>
-    <li><img src="img/speelweide/speelweide-sfeer-06.webp" width="600" height="800" alt="Twee honden aan de rand van de vijver" loading="lazy"></li>
-    <li><img src="img/speelweide/speelweide-sfeer-04.webp" width="600" height="1067" alt="Een bal tussen het hoge gras" loading="lazy"></li>
-    <li><img src="img/speelweide/speelweide-sfeer-13.webp" width="600" height="800" alt="De speelweide met zijn obstakels" loading="lazy"></li>
-  </ul>
+  {{RAIL_SW_HOME}}
 </section>
 
 <section class="gap" aria-labelledby="bring-title">

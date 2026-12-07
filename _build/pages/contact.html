@@ -2,10 +2,6 @@
   {{WORD}}
   <div class="container page-hero__row">
     <h1 id="hero-title">Vraag een plaatsje aan voor je hond</h1>
-    <div class="hero__side">
-      <p>We bekijken of er plaats is en plannen dan een kennismaking.</p>
-      <div class="hero__actions"><a class="btn" href="#aanvraag">Naar het formulier</a><a class="link" href="{{TEL_HREF}}">Of bel {{TEL}}</a></div>
-    </div>
   </div>
 </section>
 
@@ -29,7 +25,8 @@
           <div class="f"><label for="check_out">Check-out</label><input id="check_out" name="check_out" type="date" required aria-describedby="h-out"><p class="help" id="h-out"></p></div>
         </div>
         <div class="f"><span class="lbl" id="stay-l">Met of zonder overnachting?</span>
-          <div class="seg" role="radiogroup" aria-labelledby="stay-l">
+          <div class="seg" role="radiogroup" aria-labelledby="stay-l" data-switch>
+              <span class="knob" aria-hidden="true"></span>
             <input type="radio" name="overnachting" id="o-met" value="met" checked><label for="o-met">Met overnachting</label>
             <input type="radio" name="overnachting" id="o-zonder" value="zonder"><label for="o-zonder">Zonder, dagopvang</label>
           </div>
@@ -40,7 +37,8 @@
         <div class="two">
           <div class="f"><label for="hond">Naam van je hond of honden</label><input id="hond" name="hond" type="text" required aria-describedby="h-hond"><p class="help" id="h-hond"></p></div>
           <div class="f"><span class="lbl" id="n-l">Hoeveel honden?</span>
-            <div class="seg" role="radiogroup" aria-labelledby="n-l">
+            <div class="seg" role="radiogroup" aria-labelledby="n-l" data-switch>
+              <span class="knob" aria-hidden="true"></span>
               <input type="radio" name="aantal" id="n-1" value="1" checked><label for="n-1">1 hond</label>
               <input type="radio" name="aantal" id="n-2" value="meer"><label for="n-2">Meerdere</label>
             </div>
