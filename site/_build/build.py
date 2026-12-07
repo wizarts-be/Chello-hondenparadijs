@@ -140,6 +140,7 @@ def page(file, title, desc, word, fit, body):
 <link rel="preload" href="fonts/ChangaOne-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="https://wizarts-postits.netlify.app/postits.js" defer data-postit-laag data-project="chello"></script>
 </head>
 <body{' class="home"' if file == 'index.html' else ''}>
 {components(nav(file))}
